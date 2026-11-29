@@ -71,7 +71,7 @@ description: Professional Resume of Satyajit Roy Choudhury.
     </header>
 
     <h2>SUMMARY</h2>
-    <p class="lead">I build the infrastructure that AI and search products run on. Over 20 years I have designed GPU clusters sitting behind roughly 30 billion requests a day, cleaned up Kubernetes estates spread across three clouds, and owned global SRE with full P&amp;L for security-critical SaaS. Right now I am hands-on again: a multi-cluster GKE build, GitOps, model training pipelines, and agentic workflows inside a HIPAA environment. I have run a 55-person org and built a 20-person one from nothing, and I stay close enough to the architecture to make the hard calls myself.</p>
+    <p class="lead">I build the infrastructure that AI and search products run on. Over 20 years I have designed GPU clusters sitting behind roughly 30 billion requests a day, cleaned up Kubernetes estates spread across three clouds, and owned global SRE with full P&amp;L for security-critical SaaS. Right now I am hands-on again: a multi-cluster GKE build, GitOps, model training pipelines, and agentic workflows inside a HIPAA environment. I have led a 55-person engineering organization and built a 20-person team from the ground up, and I stay close enough to the architecture to make the hard calls myself.</p>
 
     <h2>CORE STRENGTHS</h2>
     <p class="strength"><b>AI/ML Infrastructure:</b> NVIDIA V100, A100, T4 · MIG and GPU-aware scheduling · RDMA, InfiniBand, RoCE · Kubeflow, Volcano, MLflow · QLoRA fine-tuning · LangGraph agentic workflows · Vertex AI · LiteLLM multi-model routing · TensorFlow detection models · inference optimization</p>
@@ -79,7 +79,7 @@ description: Professional Resume of Satyajit Roy Choudhury.
     <p class="strength"><b>Reliability &amp; Operations:</b> SLO/SLI design · incident command · OpenTelemetry, Prometheus, Grafana, Jaeger, ELK · chaos engineering · blameless postmortems · follow-the-sun on-call</p>
     <p class="strength"><b>Security &amp; Compliance:</b> HIPAA, GDPR, FedRAMP High, SOC 2, PCI-DSS · OPA/Kyverno policy-as-code · zero trust and mutual TLS · runtime eBPF monitoring · PHI redaction · secrets management</p>
     <p class="strength"><b>Data &amp; Storage:</b> Elasticsearch at 10B+ documents · high-ingestion pipelines · multi-tenant search architecture · object storage lifecycle and tiering · sub-5ms P95 latency</p>
-    <p class="strength"><b>Leadership:</b> org design and headcount planning · manager of managers · P&amp;L and budget ownership · build vs buy · FinOps · executive and board stakeholder management</p>
+    <p class="strength"><b>Leadership:</b> organizational design and headcount planning · manager of managers · P&amp;L and budget ownership · build vs buy · FinOps · executive and board stakeholder management</p>
 
     <h2>EXPERIENCE</h2>
     <div class="job">
@@ -121,7 +121,7 @@ description: Professional Resume of Satyajit Roy Choudhury.
         <p class="summary">Full P&amp;L for Platform Engineering and Global SRE across F5 Distributed Cloud: 21+ PoPs, multi-cloud, security-critical.</p>
       </div>
       <ul>
-        <li><b>Org:</b> Ran an organization of <b>55+ engineers</b> as a manager of managers, 3 Directors and 1 Senior Manager, and owned the hiring plan, headcount, and operating budget.</li>
+        <li><b>Organization:</b> Led an engineering organization of <b>55+ engineers</b> as a manager of managers, with 3 Directors and 1 Senior Manager reporting to me, and owned the hiring plan, headcount and operating budget.</li>
         <li><b>Scale and cost:</b> The platform took <b>400% growth in attack traffic</b> and 200%+ customer growth without infrastructure spend growing to match. Annual TCO came down <b>30%</b> and feature delivery went up 40%, mostly from being strict about what we built versus what we bought.</li>
         <li><b>Reliability:</b> Cut <b>MTTR 73%</b> and held <b>99.92%+ availability</b> after rebuilding observability on ELK, Jaeger, and ML-based anomaly detection, with blameless retrospectives behind it.</li>
         <li><b>Compliance:</b> Worked with the CISO to get <b>FedRAMP High, PCI-DSS, and SOC 2</b> done through policy-as-code, zero-trust architecture, mutual TLS, and runtime eBPF monitoring. That opened up regulated telecom and financial services customers.</li>
