@@ -20,78 +20,108 @@ home:
     - "Bridging technical risk with strategic business value"
 
 case_studies:
-  - id: platform-modernization-gitops
-    title: "Zero to Production-Grade: Rebuilding Mandolin's Entire Cloud Platform from Scratch"
-    outcome: "77% infra cost reduction, 40% MTTR reduction, 53 days, solo execution (while building a team from scratch)"
-    context: "Mandolin is a healthcare AI startup ($40M Series A, Greylock), operating in hyper-growth with HIPAA/GDPR compliance requirements and enterprise healthcare tenants."
-    role: "Head of Engineering and Infrastructure — Mandolin"
-    problem: "Four deployment systems, no source of truth, every service on a public endpoint no segmentation, no mTLS, static credentials scattered across codebases. No DR, no defined RTO. Huge operating cost with 45 to 1 hour per build and zero developer self-service."
-    constraints: "Zero production downtime, solo execution, live healthcare enterprise tenants throughout, HIPAA and GDPR compliance from day one."
+  - id: ai-driven-platform-engineering
+    title: "AI-Driven Platform Engineering: A Platform That Fixes Itself, Safely"
+    outcome: "Self-healing platform operations, 24/7, with humans approving only the risky changes"
+    context: "Mandolin runs healthcare AI on a multi-cluster GKE platform under HIPAA. Alerts, failed builds, PR reviews and questions from engineers show up at all hours."
+    role: "Head of Engineering and Infrastructure, Mandolin"
+    problem: "Every alert waited for a person to notice it. Known issues were rediscovered each time they came back. And nobody wanted an AI agent with free write access to production."
+    constraints: "PHI in logs, production access and strict change control. The AI could not hold a single write credential."
     solution:
-      - "Multi-cluster GKE across 4 GCP projects self-hosted ArgoCD, Argo Workflows + BuildKit CI, ARC runners. Replaced all managed SaaS."
-      - "Private-by-default networking internal LBs, per-tenant mTLS, ESO + Secret Manager, Workload Identity. Zero static credentials. MongoDB Atlas → Cloud SQL PostgreSQL migration."
-      - "Resolve.ai for AI-driven incident triage (40% MTTR reduction); Pulumi Neo for AI-assisted IaC two tools that multiplied solo engineering leverage."
-      - "AI-driven OCR pipeline for automated data extraction from prior auth forms and insurance documents eliminated manual entry across the specialty drug intake workflow."
-      - "Designing and implementing in-house model training infrastructure QLoRA fine-tuning, eval harnesses, and LangGraph agentic workflows to support proprietary healthcare AI."
-      - "LiteLLM gateway on GKE fronting Vertex AI, with Presidio PHI redaction and OpenTelemetry tracing on every model call."
-      - "Developer portal + Glean AI search onboarding and knowledge discovery time cut 50%."
-      - "Reinvented the developer production workflow using AI-assisted IaC and automated incident triage."
-      - "OPA/Kyverno compliance guardrails, Wiz + Snyk vulnerability scanning, Kubecost + BigQuery FinOps."
+      - "<strong>The AI reads, code writes.</strong> AI sessions are read-only and can reach nothing but the model API. A small broker holds every credential and decides what is allowed."
+      - "<strong>PHI stays inside the trust boundary.</strong> Designed a privacy layer where a self-hosted small language model redacts PHI at the edge, so frontier models and domain-specific agents only ever see a clean problem statement."
+      - "<strong>Risk decides who approves.</strong> Low-risk GitOps changes merge after an AI review. Production and policy changes always wait for a human."
+      - "<strong>Alerts get fixed, not just reported.</strong> The agent restarts stuck workloads, opens fix PRs, or hands app bugs to the owning team with the evidence attached."
+      - "<strong>Scaling by pull request.</strong> Capacity alerts become right-sizing PRs. Preview and stage apply on their own; production waits for approval."
+      - "<strong>Every PR gets a reviewer.</strong> All infrastructure PRs are reviewed by AI, including the ones the agent opened itself."
+      - "<strong>Nothing gets forgotten.</strong> A ledger tracks every alert, finding, fix and ticket, so a repeat alert starts from what was learned last time."
+      - "<strong>Brakes built in.</strong> Pause and halt commands, loop breakers, merge limits, a signature-checked agent runtime, and an automatic stop when a dependency fails."
     impact:
-      - "77% reduction in monthly infrastructure spend ($250K → $57K) while simultaneously growing the resource footprint."
-      - "40% reduction in MTTR via Resolve.ai-automated incident triage."
-      - "CI builds: 45 minutes → 23 minutes (49% faster). Tenant onboarding: 2–3 days → 30 minutes."
-      - "DR RTO: undefined → <10 min. Zero public endpoints. HIPAA/GDPR-compliant from day one."
-      - "Developer onboarding and knowledge discovery time cut by 50% via Glean AI search"
-      - "Educated engineering org on AI-assisted development using Claude Code and OpenAI/Codex established HIPAA-safe usage policies, dynamic workflow guardrails, and team-wide training that accelerated code delivery and code quality with zero AI-related compliance incidents."
+      - "<strong>24/7 autonomous operations</strong> across production, stage, GitOps and preview. Every alert is triaged, investigated and answered in its thread, day or night."
+      - "<strong>100% of infrastructure PRs</strong> reviewed by AI across four repos, including the agent's own."
+      - "<strong>Caught a certificate expiry 9 days early</strong>, fully unattended, and exposed a stage-to-production trust path along the way."
+      - "<strong>~15.5M tokens a day down to zero</strong> for detection. The model runs only when there is real work."
+      - "<strong>Design to production in one week</strong>: 32 independently reviewed releases, then a shadow run before cutover."
     lessons:
-      - "AI tooling (Resolve.ai, Pulumi Neo, Glean) multiplied solo engineering leverage treating AI as a force-multiplier is now a first-class infrastructure strategy."
-      - "GitOps-as-the-only-write-path is an architectural constraint, not a configuration design it in from day one."
-      - "Right-sizing requires 3 months of production samples — 30 days misses peak CPU by up to 44%."
+      - "Let the AI decide what should happen, and let code decide what may happen."
+      - "Cheap code in front of the model cuts cost and noise more than any prompt tweak."
+      - "Redact locally, reason remotely. Sensitive data should be cleaned before it ever crosses the trust boundary."
+      - "Every automated action needs a sentence a teammate can read. An emoji is not an explanation."
+    artifacts: []
+    tags: ["AI Agents", "AIOps", "Platform Security", "Auto-Remediation", "GitOps"]
+
+  - id: platform-modernization-gitops
+    title: "Zero to Production-Grade: Rebuilding Mandolin's Cloud Platform"
+    outcome: "$2.3M a year saved, 77% lower infrastructure cost, zero downtime"
+    context: "Mandolin is a healthcare AI startup ($40M Series A, Greylock) serving enterprise healthcare customers under HIPAA and GDPR."
+    role: "Head of Engineering and Infrastructure, Mandolin"
+    problem: "Four deployment systems and no source of truth. Every service sat on a public endpoint, credentials were scattered through the code, and there was no disaster recovery plan. Builds took 45 minutes and developers could not ship on their own."
+    constraints: "No production downtime, live healthcare customers throughout, and HIPAA and GDPR from day one."
+    solution:
+      - "<strong>One platform instead of four.</strong> Multi-cluster GKE across 4 GCP projects, with self-hosted ArgoCD, Argo Workflows and BuildKit in place of managed SaaS."
+      - "<strong>Private by default.</strong> Internal load balancers, per-tenant mTLS, Workload Identity and Secret Manager. No static credentials left."
+      - "<strong>A database move under live traffic.</strong> MongoDB Atlas to Cloud SQL PostgreSQL, alongside the rebuild."
+      - "<strong>AI as a force multiplier.</strong> Resolve.ai for incident triage, Pulumi Neo for infrastructure code, and an OCR pipeline that removed manual data entry from prior-auth intake."
+      - "<strong>PHI never reaches a model.</strong> Every model call goes through one LiteLLM gateway on GKE. Presidio redacts PHI inside the cluster before the request reaches Vertex AI, and OpenTelemetry traces every call."
+      - "<strong>An in-house ML platform.</strong> Training pipelines, QLoRA fine-tuning of Qwen2.5-Coder on our own codebase, eval harnesses, and LangGraph workflows that take a ticket and open a pull request."
+      - "<strong>Guardrails and cost tracking.</strong> OPA/Kyverno policies, Wiz and Snyk scanning, and Kubecost with BigQuery for FinOps."
+    impact:
+      - "<strong>$2.3M a year saved</strong>: monthly spend cut 77%, from $250K to $57K, while the platform kept growing."
+      - "<strong>40% faster incident recovery</strong> with AI-driven triage."
+      - "<strong>2x faster CI</strong> (45 to 23 minutes) and <strong>new tenants live in 30 minutes</strong> instead of 2-3 days."
+      - "<strong>Disaster recovery under 10 minutes</strong>, up from no plan at all, with zero public endpoints."
+      - "<strong>PHI-safe AI by default</strong>: every model call routed, logged and checked against PHI rules in one place."
+      - "<strong>More than half</strong> cut from onboarding and knowledge lookup time, through a developer portal and Glean search."
+      - "<strong>AI-assisted engineering, done safely</strong>: Claude Code and Codex rolled out under HIPAA-safe rules, with zero AI-related compliance incidents."
+    lessons:
+      - "AI tools are now part of infrastructure strategy, not a side experiment."
+      - "Make GitOps the only way to change production, and do it from day one."
+      - "Size from 3 months of production data. 30 days missed peak CPU by up to 44%."
     artifacts: []
     tags: ["GitOps", "GKE", "Healthcare", "AI Tools", "Platform Engineering"]
 
   - id: adobe-hyperscale
-    title: "Hyperscale ML/Search Platform at Adobe"
-    outcome: "Multi Billion requests, GPU utilization +38%"
-    context: "Adobe's Core Search and Sensei platform serves as the intelligence layer behind flagship products, processing 30B+ daily requests."
+    title: "Hyperscale ML and Search Platform at Adobe"
+    outcome: "30B+ requests a day at 99.98% availability, cluster utilization up 38%"
+    context: "Adobe Core Search and Sensei are the intelligence layer behind Adobe's flagship products."
     role: "Architect & Technical Leader"
-    problem: "AI/ML workloads were outgrowing the existing infrastructure, creating scaling, latency, and cost challenges."
-    constraints: "Sub‑5ms P95 latency, strict data governance, and legacy systems that couldn’t be disrupted."
+    problem: "AI and ML workloads were outgrowing the infrastructure, pushing up latency and cost."
+    constraints: "Sub-5ms P95 latency, strict data governance, and legacy systems that could not go down."
     solution:
-      - "Designed a hybrid GPU/CPU architecture across AWS, Azure, and on‑prem HPC."
-      - "Optimized NVIDIA clusters using RDMA InfiniBand, MIG, and Volcano scheduling."
-      - "Unified fragmented Kubernetes environments into a multi‑tenant platform."
+      - "<strong>Hybrid by design.</strong> GPU and CPU infrastructure across AWS, Azure and on-prem HPC."
+      - "<strong>Tuned GPU clusters.</strong> NVIDIA V100 and A100 with RDMA InfiniBand, MIG partitioning and Volcano scheduling."
+      - "<strong>Fewer, better clusters.</strong> Scattered Kubernetes environments merged into one multi-tenant platform."
     impact:
-      - "Supported 30B+ daily API requests with >99.98% availability."
-      - "Increased GPU utilization by 38% through smarter scheduling."
-      - "Reduced cloud storage costs by 65% with tiering and lifecycle policies."
+      - "<strong>30B+ requests a day</strong> served at <strong>99.98%+ availability</strong> for Adobe's flagship products."
+      - "<strong>38% higher cluster utilization</strong>: more ML work from the same hardware through GPU-aware scheduling."
+      - "<strong>65% off cloud storage costs</strong> with no latency penalty, holding sub-5ms P95."
+      - "<strong>90% less cluster sprawl</strong>: 15 multi-tenant clusters became the reference architecture across Adobe engineering."
     lessons:
-      - "GPU-aware scheduling is the difference between expensive hardware and efficient hardware."
-      - "Hybrid cloud is complex, but it unlocks elasticity and cost control at hyperscale."
+      - "GPU-aware scheduling is what separates expensive hardware from efficient hardware."
+      - "Hybrid cloud is harder to run, but it pays back in elasticity and cost control."
     artifacts:
       - text: "Architecture Diagram"
         link: "#"
     tags: ["AI/ML", "HPC", "Kubernetes"]
 
   - id: adobe-elasticsearch-consolidation
-    title: "Enterprise Elasticsearch Consolidation at Adobe"
-    outcome: "Millions in annual savings, 30% cost reduction"
-    context: "Adobe’s search infrastructure was fragmented across 18+ managed clusters with varying versions, driving high licensing costs and operational complexity."
+    title: "Elasticsearch Consolidation at Adobe"
+    outcome: "30% lower licensing cost, worth millions a year"
+    context: "Adobe search ran on 18+ managed Elasticsearch clusters, all on different versions."
     role: "Architect & Technical Leader"
-    problem: "Managed service lock-in and version fragmentation were creating a multi-million dollar licensing burden without the necessary operational control."
-    constraints: "10B+ documents, 6K/sec ingestion, zero-downtime migration requirement."
+    problem: "Vendor lock-in and version sprawl meant multi-million dollar licensing with little control in return."
+    constraints: "10B+ documents, 6,000 writes a second, and no downtime during the move."
     solution:
-      - "Migrated 18 managed AWS Elasticsearch clusters to a standardized, self-managed hybrid architecture."
-      - "Transitioned the entire stack from proprietary managed versions to a unified Open Source version."
-      - "Engineered automated data lifecycle and tiering policies for 10B+ documents."
+      - "<strong>Self-managed and standard.</strong> 18 managed AWS clusters moved to one hybrid, self-managed design."
+      - "<strong>Open source.</strong> The whole stack moved from proprietary managed versions to one open source version."
+      - "<strong>Data that ages well.</strong> Automated lifecycle and tiering for 10B+ documents."
     impact:
-      - "Reduced annual Elasticsearch licensing costs by millions of dollars (30% net savings)."
-      - "Achieved full operational control over search performance and security posture."
-      - "Maintained sub-5ms P95 search latency while sustaining 6K/sec ingestion throughput."
+      - "<strong>Millions saved every year</strong>, with licensing costs down 30%."
+      - "<strong>10B+ documents across 18 clusters</strong> moved to one open source stack while ingesting 6,000 writes a second."
+      - "<strong>Sub-5ms P95 latency</strong> held throughout, with full control over performance and security."
     lessons:
-      - "Standardization is the prerequisite for cost optimization at scale."
-      - "Moving to Open Source provides financial leverage and eliminates vendor lock-in."
+      - "Standardize first. Cost savings follow."
+      - "Open source gives you negotiating power and a way out of lock-in."
     artifacts:
       - text: "Migration Strategy"
         link: "#"
@@ -99,113 +129,112 @@ case_studies:
 
   - id: f5-sre-transformation
     title: "Global SRE Operating Model at F5"
-    outcome: "55+ engineers, MTTR −73%"
-    context: "F5’s Distributed Cloud platform powers global multi‑cloud networking and security for enterprise customers."
+    outcome: "55+ engineers, MTTR down 73%"
+    context: "F5 Distributed Cloud runs global multi-cloud networking and security for enterprises."
     role: "Sr. Director of Product Engineering & Head of SRE"
-    problem: "Silos, inconsistent incident response, and burnout were slowing down a platform facing explosive traffic growth."
-    constraints: "24/7 global operations, strict compliance (FedRAMP, PCI‑DSS), and security‑critical workloads."
+    problem: "Silos, uneven incident response and burnout, on a platform facing explosive traffic growth."
+    constraints: "24/7 global operations, FedRAMP and PCI-DSS, and security-critical workloads."
     solution:
-      - "Rebuilt SRE into a follow‑the‑sun model with clear ownership and escalation paths."
-      - "Implemented policy‑as‑code and zero‑trust architecture across the platform."
-      - "Modernized observability with ML‑driven anomaly detection and unified tracing."
+      - "<strong>Follow the sun.</strong> SRE rebuilt across regions with clear ownership and escalation paths."
+      - "<strong>Policy as code.</strong> Zero-trust controls applied the same way across the platform."
+      - "<strong>Better signals.</strong> Unified tracing and ML-based anomaly detection."
     impact:
-      - "Reduced MTTR by 73% and improved incident consistency."
-      - "Lowered attrition by 10% by eliminating hero culture."
-      - "Absorbed 400% growth in attack traffic without degradation."
+      - "<strong>73% faster incident recovery</strong> across a 24/7 global platform."
+      - "<strong>99.92%+ availability</strong> while absorbing <strong>400% more attack traffic</strong> and <strong>200%+ customer growth</strong>."
+      - "<strong>30% lower annual TCO</strong> and <strong>40% faster feature delivery</strong> from disciplined build-versus-buy decisions."
+      - "<strong>Attrition down 10%</strong> by replacing hero culture with sustainable on-call."
     lessons:
-      - "Culture eats tools for breakfast, fix trust and clarity first."
-      - "Compliance-as-code is the only sustainable path at enterprise velocity."
+      - "Fix trust and clarity before buying tools."
+      - "At enterprise speed, compliance only scales as code."
     artifacts:
       - text: "SRE Handbook"
         link: "#"
     tags: ["SRE", "Transformation", "Compliance"]
 
   - id: f5-security-compliance
-    title: "FedRAMP High & Zero-Trust Architecture at F5"
-    outcome: "FedRAMP High, PCI-DSS, SOC 2"
-    context: "F5's Distributed Cloud platform required the highest levels of security to serve federal and highly regulated enterprise customers."
+    title: "FedRAMP High and Zero Trust at F5"
+    outcome: "FedRAMP High, PCI-DSS and SOC 2 across 21+ global PoPs"
+    context: "Federal and regulated enterprise customers needed the highest security bar from F5 Distributed Cloud."
     role: "Sr. Director of Product Engineering & Head of SRE"
-    problem: "Achieving and sustaining high-bar compliance (FedRAMP High) while maintaining rapid feature velocity in a multi-cloud environment."
-    constraints: "Global footprint (21+ PoPs), complex multi-tenant networking, and zero-trust requirements."
+    problem: "Reach FedRAMP High and keep it, without slowing feature delivery on a multi-cloud platform."
+    constraints: "21+ global PoPs, multi-tenant networking, and zero-trust requirements."
     solution:
-      - "Architected a zero-trust platform using mutual TLS (mTLS), identity-based policy, and runtime eBPF monitoring."
-      - "Implemented 'Compliance-as-Code' to automate security guardrails across the entire CI/CD lifecycle."
-      - "Collaborated with the CISO to deliver FedRAMP High, PCI-DSS, and SOC 2 compliance through automated evidence collection."
+      - "<strong>Zero trust.</strong> Mutual TLS, identity-based policy and runtime eBPF monitoring."
+      - "<strong>Compliance as code.</strong> Security checks built into every stage of CI/CD."
+      - "<strong>Audit evidence on autopilot.</strong> Worked with the CISO to collect compliance evidence automatically."
     impact:
-      - "Successfully achieved FedRAMP High, PCI-DSS, and SOC 2 certifications."
-      - "Accelerated feature velocity by 40% by shifting security and compliance left."
-      - "Delivered a unified security posture across 21+ global points of presence."
+      - "<strong>FedRAMP High, PCI-DSS and SOC 2</strong> certified, opening regulated telecom and financial services markets."
+      - "<strong>Data residency solved</strong> with secure multi-tenant and private-island deployments for global telecom and financial services clients."
+      - "<strong>One security posture</strong> across 21+ global PoPs."
     lessons:
-      - "Security is not a checkbox; it's a foundational architectural property."
-      - "Automated compliance is the only way to scale security in a distributed system."
+      - "Security is part of the architecture, not a checkbox."
+      - "Automated compliance is the only kind that scales."
     artifacts:
       - text: "Compliance Framework"
         link: "#"
     tags: ["Security", "FedRAMP", "Zero-Trust"]
 
   - id: arkose-finops
-    title: "Platform Modernization & FinOps at Arkose Labs"
-    outcome: "22% cloud spend reduction"
-    context: "Arkose Labs fights fraud at internet scale, requiring real‑time decisioning under unpredictable attack traffic."
+    title: "Platform Modernization and FinOps at Arkose Labs"
+    outcome: "7x transaction growth on 22% less cloud spend"
+    context: "Arkose Labs stops fraud in real time, under attack traffic nobody can predict."
     role: "Director of Engineering & SRE"
-    problem: "Cloud spend was rising faster than revenue, and technical debt was slowing delivery."
-    constraints: "High‑volume DDoS traffic, strict latency SLAs, and rapid enterprise growth."
+    problem: "Cloud spend grew faster than revenue, and technical debt slowed delivery."
+    constraints: "DDoS-scale traffic, strict latency SLAs, and fast enterprise growth."
     solution:
-      - "Re‑architected the platform into EKS microservices with an eBPF service mesh."
-      - "Established FinOps governance, dashboards, and cost‑aware engineering practices."
-      - "Introduced SLO‑based release gates to balance reliability and velocity."
+      - "<strong>Rebuilt on EKS.</strong> Microservices with an eBPF service mesh."
+      - "<strong>Engineers own cost.</strong> FinOps dashboards and cost reviews built into everyday engineering."
+      - "<strong>SLOs gate releases.</strong> Reliability targets decide when a release can ship."
     impact:
-      - "Reduced cloud spend by 22% while supporting 7x transaction growth."
-      - "Maintained 99.9% SLA even during attack spikes."
-      - "Improved release quality and reduced customer‑impacting incidents."
+      - "<strong>7x transaction growth in 10 months</strong> on <strong>22% less cloud spend</strong>."
+      - "<strong>99.9% SLA</strong> held under constant attack traffic."
+      - "<strong>58% faster P1 resolution</strong> and <strong>35% lower edge latency</strong>."
+      - "<strong>65% fewer false positives</strong> at a 99.8% mitigation rate, which showed up directly in renewals."
     lessons:
-      - "FinOps only works when engineering owns the cost model."
-      - "eBPF unlocks observability without the tax of sidecars."
+      - "FinOps works only when engineering owns the cost model."
+      - "eBPF gives you observability without the sidecar tax."
     artifacts:
       - text: "FinOps Strategy"
         link: "#"
     tags: ["FinOps", "Modernization", "eBPF"]
 
   - id: macys-platform
-    title: "Enterprise CI/CD & Platform Modernization at Macys.com"
-    outcome: "Near-zero downtime releases"
-    context: "Macy’s needed a modern deployment platform to support rapid retail innovation and peak‑season reliability."
-    role: "Architect & Technical Leader"
-    problem: "Deployments were slow, manual, and risky, causing downtime during revenue‑critical periods."
-    constraints: "High‑traffic retail workloads, legacy on‑prem systems, and multi‑cloud fragmentation."
+    title: "CI/CD and Platform Modernization at Macys.com"
+    outcome: "Deploys from days to under an hour, with near-zero downtime"
+    context: "Macy's needed to ship faster without putting peak retail season at risk."
+    role: "Tech Leader"
+    problem: "Slow, manual, risky deploys caused downtime exactly when revenue mattered most."
+    constraints: "High-traffic retail, legacy on-prem systems, and workloads split across clouds."
     solution:
-      - "Built a modern CI/CD platform using Jenkins, Spinnaker, and Kubernetes."
-      - "Implemented blue‑green and canary strategies for safe, incremental rollouts."
-      - "Designed a hybrid cloud architecture across GCP, AWS, and VMware Tanzu."
+      - "<strong>One pipeline.</strong> Jenkins, Spinnaker and Kubernetes for the whole company."
+      - "<strong>Safe rollouts.</strong> Blue-green and canary releases."
+      - "<strong>Hybrid cloud.</strong> GCP, AWS and VMware Tanzu running workloads the same way."
     impact:
-      - "Achieved near‑zero downtime releases across the e‑commerce stack."
-      - "Cut deployment time from days to under an hour."
-      - "Enabled consistent workloads across hybrid environments."
+      - "<strong>Deploys from 2-3 days to under an hour</strong>, at <strong>100+ tested deploys a week</strong>."
+      - "<strong>Near-zero downtime</strong> releases, even during peak retail season."
+      - "<strong>One platform for Macy's and Bloomingdale's</strong> across GCP, AWS and on-prem."
     lessons:
-      - "Standardized pipelines are the backbone of developer velocity."
-      - "Canary releases are non‑negotiable for retail reliability."
+      - "Standard pipelines are the backbone of developer speed."
+      - "In retail, canary releases are not optional."
     artifacts: []
     tags: ["CI/CD", "Kubernetes", "Hybrid Cloud"]
 
   - id: early-career
-    title: "Early Career of Engineering"
-    outcome: "Foundational Distributed Systems"
-    context: "Engineering roles at Workday, Chegg, RocketFuel, Adobe, and others."
-    role: "Various Engineering Roles (2004-2016)."
-    problem: "Building early distributed systems during a period of rapid cloud evolution."
-    constraints: "Fast‑moving product requirements and emerging cloud technologies."
+    title: "Early Career: Distributed Systems Foundations"
+    outcome: "12 years building SaaS and distributed systems"
+    context: "Engineering roles at Workday, Chegg, RocketFuel, Adobe and others."
+    role: "Engineering roles, 2004-2016"
+    problem: "Building distributed systems while the cloud was still taking shape."
+    constraints: "Fast-moving products and new, unproven cloud technology."
     solution:
       - "Built and scaled early SaaS and distributed systems."
-      - "Developed deep expertise in reliability, performance, and platform design."
+      - "Grew deep skills in reliability, performance and platform design."
     impact:
-      - "Delivered core components for high‑growth SaaS products."
-      - "Maintained and evolved cloud‑native systems across multiple companies."
-      - "Mentored engineers and led technical initiatives."
+      - "<strong>Core components shipped</strong> for fast-growing SaaS products at Workday, Chegg and Adobe."
+      - "<strong>Mentored engineers and led technical initiatives</strong> across multiple companies."
     lessons:
-      - "Distributed systems fundamentals stay constant, the ecosystem around them evolves."
-    artifacts:
-      - text: "Confidence"
-        link: "#"
+      - "Distributed systems fundamentals stay the same. The tools around them keep changing."
+    artifacts: []
     tags: ["Distributed Systems", "SaaS"]
 
 leadership:
