@@ -31,6 +31,7 @@ description: Professional Resume of Satyajit Roy Choudhury.
   .resume-container h2 { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: calc(8.25 * var(--u)); line-height: 1.28; letter-spacing: 0.16em; color: #10344c; margin: calc(8.6 * var(--u)) 0 calc(5.2 * var(--u)) 0; padding: 0 0 calc(2.3 * var(--u)) 0; border: none; border-bottom: calc(0.6 * var(--u)) solid #b9c6d0; background: none; text-align: left; text-transform: none; }
   .resume-container p { margin: 0; font-size: inherit; line-height: inherit; }
   .resume-container .lead { font-size: calc(9.6 * var(--u)); line-height: 1.45; }
+  .resume-container .lead + .lead { margin-top: calc(3.5 * var(--u)); }
   .resume-container .strength { margin-bottom: calc(2.9 * var(--u)); }
   .resume-container b, .resume-container strong { font-weight: 600; color: #10344c; }
   .resume-container .job { margin-top: calc(6.9 * var(--u)); }
@@ -66,100 +67,91 @@ description: Professional Resume of Satyajit Roy Choudhury.
   <div class="resume-container">
     <header>
       <h1>SATYAJIT ROY CHOUDHURY</h1>
-      <div class="tagline">AI &amp; Cloud Infrastructure Executive | GPU Platforms, Kubernetes at Scale, SRE</div>
-      <div class="contact">San Mateo, CA 94404<span class="sep">|</span><a href="tel:+15618663499">(561) 866-3499</a><span class="sep">|</span><a href="mailto:emailme@sroy.tech">emailme@sroy.tech</a><span class="sep">|</span><a href="https://www.linkedin.com/in/satyajitroychoudhury/">LinkedIn</a><span class="sep">|</span><a href="https://sroy.tech/portfolio/">Portfolio</a><span class="sep">|</span><a href="https://sroy.tech/">Personal</a></div>
+      <div class="tagline">Product and Platform Engineering Leader | AI &amp; Cloud Infrastructure, Kubernetes at Scale, SRE</div>
+      <div class="contact">San Mateo, CA<span class="sep">|</span><a href="tel:+15618663499">(561) 866-3499</a><span class="sep">|</span><a href="mailto:emailme@sroy.tech">emailme@sroy.tech</a><span class="sep">|</span><a href="https://www.linkedin.com/in/satyajitroychoudhury/">LinkedIn</a><span class="sep">|</span><a href="https://sroy.tech/portfolio/">Portfolio</a><span class="sep">|</span><a href="https://sroy.tech/">Personal</a></div>
     </header>
 
     <h2>SUMMARY</h2>
-    <p class="lead">I build the infrastructure that AI and search products run on. Over 20 years I have designed GPU clusters sitting behind roughly 30 billion requests a day, cleaned up Kubernetes estates spread across three clouds, and owned global SRE with full P&amp;L for security-critical SaaS. Right now I am hands-on again: a multi-cluster GKE build, GitOps, model training pipelines, and agentic workflows inside a HIPAA environment. I have led a 55-person engineering organization and built a 20-person team from the ground up, and I stay close enough to the architecture to make the hard calls myself.</p>
+    <p class="lead">At F5, I led <b>55+ engineers</b> in global platform engineering and SRE, with three directors and a senior manager reporting to me, and owned the budget and headcount. At Adobe, I designed GPU clusters for a hybrid platform serving <b>roughly 30 billion API requests a day</b>. Today I own Mandolin's healthcare AI platform end to end, where I cut monthly infrastructure spend 77% and led the infrastructure work for SOC 2 Type II.</p>
+    <p class="lead">Across 20+ years, I've led teams and built platforms across AI, search, SaaS and distributed cloud.</p>
 
     <h2>CORE STRENGTHS</h2>
-    <p class="strength"><b>AI/ML Infrastructure:</b> NVIDIA V100, A100, T4 · MIG and GPU-aware scheduling · RDMA, InfiniBand, RoCE · Kubeflow, Volcano, MLflow · QLoRA fine-tuning · LangGraph agentic workflows · Vertex AI · LiteLLM multi-model routing · TensorFlow detection models · inference optimization</p>
-    <p class="strength"><b>Cloud &amp; Platform:</b> GCP, AWS, Azure · GKE, EKS, AKS · ArgoCD, Flux CD · Pulumi, Terraform, Crossplane · Cilium/eBPF · Temporal · microservices and API platforms · CI/CD and release engineering</p>
-    <p class="strength"><b>Reliability &amp; Operations:</b> SLO/SLI design · incident command · OpenTelemetry, Prometheus, Grafana, Jaeger, ELK · chaos engineering · blameless postmortems · follow-the-sun on-call</p>
-    <p class="strength"><b>Security &amp; Compliance:</b> HIPAA, GDPR, FedRAMP High, SOC 2, PCI-DSS · OPA/Kyverno policy-as-code · zero trust and mutual TLS · runtime eBPF monitoring · PHI redaction · secrets management</p>
-    <p class="strength"><b>Data &amp; Storage:</b> Elasticsearch at 10B+ documents · high-ingestion pipelines · multi-tenant search architecture · object storage lifecycle and tiering · sub-5ms P95 latency</p>
-    <p class="strength"><b>Leadership:</b> organizational design and headcount planning · manager of managers · P&amp;L and budget ownership · build vs buy · FinOps · executive and board stakeholder management</p>
+    <p class="strength"><b>Engineering leadership:</b> Organizational design, hiring, headcount and budget planning, managing managers, build versus buy, global SRE, FinOps, executive and board stakeholder management</p>
+    <p class="strength"><b>Cloud &amp; platform:</b> Kubernetes (GKE, EKS, AKS), AWS, Azure, GCP, Argo CD, Flux CD, Terraform, Pulumi, Crossplane, Cilium/eBPF, Temporal, microservices and API platforms, CI/CD and release engineering</p>
+    <p class="strength"><b>Reliability &amp; operations:</b> SLO/SLI design, incident command, follow-the-sun on-call, blameless postmortems, chaos engineering, OpenTelemetry, Prometheus, Grafana, Jaeger, ELK</p>
+    <p class="strength"><b>Security &amp; compliance:</b> HIPAA, GDPR, SOC 2, FedRAMP High, PCI DSS, OPA/Kyverno policy-as-code, zero trust and mutual TLS, runtime eBPF monitoring, PHI redaction, secrets management</p>
+    <p class="strength"><b>AI/ML infrastructure:</b> NVIDIA V100, A100, T4, MIG and GPU-aware scheduling, RDMA, InfiniBand, RoCE, Kubeflow, Volcano, MLflow, QLoRA fine-tuning, LangGraph agentic workflows, LiteLLM multi-model routing, Vertex AI, TensorFlow detection models, inference optimization</p>
+    <p class="strength"><b>Data &amp; storage:</b> Elasticsearch, high-ingestion pipelines, multi-tenant search architecture, object storage lifecycle and tiering</p>
 
     <h2>EXPERIENCE</h2>
     <div class="job">
       <div class="job-head">
-        <div class="job-title"><span class="role">Head of Engineering and Infrastructure</span><span class="org">, Mandolin, San Francisco, CA</span></div>
+        <div class="job-title"><span class="role">Head of Platform Engineering</span><span class="org">, Mandolin, San Francisco, CA</span></div>
         <div class="date">March 2026 - Present</div>
-        <p class="summary">Founding infrastructure hire at a HIPAA-regulated healthcare company. I own the entire platform: PHI and EHR data systems, containerized services, OCR pipelines, model training, evals, and agentic workflows.</p>
+        <p class="summary">Founding platform hire at a Series A healthcare AI company. Own platform architecture, security, reliability, and cloud spend across the company's production environments.</p>
       </div>
       <ul>
-        <li><b>Platform rebuild:</b> Running Coral, a rebuild of the whole platform off managed Cloud Run and hosted ArgoCD onto self-hosted multi-cluster GKE across four GCP projects, with a MongoDB Atlas to Cloud SQL PostgreSQL migration going in parallel. No downtime, roughly 280 tracked work items.</li>
-        <li><b>ML platform:</b> Building the ML side on the same infrastructure: training pipelines, QLoRA fine-tuning of Qwen2.5-Coder on our own codebase, eval harnesses, and LangGraph workflows that take a ticket and open a pull request.</li>
-        <li><b>LLM gateway:</b> Designed the company gateway, LiteLLM on GKE with Vertex AI behind it, using Presidio for PHI redaction and OpenTelemetry for tracing, so every model call gets routed, logged, and checked against our PHI rules in one place.</li>
-        <li><b>AI-driven operations:</b> Built an autonomous operations layer that triages, investigates, and fixes platform alerts <b>around the clock</b> and reviews <b>every infrastructure pull request</b>. The AI only reads; a broker holds every credential, and production changes wait for human approval. Designed local PHI redaction with a self-hosted small language model, so patient data is cleaned before it reaches a frontier model.</li>
-        <li><b>Cost:</b> Took monthly infrastructure spend from <b>$250K down to $57K</b> while the footprint kept growing, using Kubecost and BigQuery for FinOps reporting.</li>
-        <li><b>Reliability and security:</b> Took <b>MTTR down 40%</b> by automating incident triage. Tightened the platform with OPA/Kyverno policy gates, continuous scanning through Wiz and Snyk, Cilium/eBPF networking, and GCP IAP in front of internal cluster UIs.</li>
-        <li><b>Team:</b> Built the engineering and infrastructure team from nothing to <b>20 engineers,</b> and stood up an internal developer portal that cut onboarding and knowledge lookup time by more than half.</li>
+        <li><b>Cloud platform:</b> Rebuilt the healthcare AI platform on multi-cluster GKE across four Google Cloud projects. Cut monthly infrastructure spend <b>77%, from $250K to $57K</b>, as the platform grew, with $2.3M in projected annual savings at the current run rate.</li>
+        <li><b>Security &amp; compliance:</b> Implemented infrastructure controls for HIPAA-regulated workloads and led the infrastructure and security work for Mandolin's <b>SOC 2 Type II</b> examination, which the company passed. Built a model gateway that redacts protected health information (PHI) inside the cluster before sending requests to Vertex AI.</li>
+        <li><b>AI incident response:</b> Cut mean time to recovery (MTTR) <b>40%</b> with automated incident triage. Built agents that investigate alerts and propose fixes around the clock. A credential broker enforces permissions, and production changes require human approval.</li>
+        <li><b>Developer productivity:</b> Rolled out AI-assisted development across the engineering organization. Built ticket-to-pull-request workflows and automated review of <b>every infrastructure pull request</b> across four repositories.</li>
+        <li><b>Delivery speed:</b> Replaced four deployment systems with a shared GitOps platform. Build times fell from 45 to 23 minutes, and new tenants could go live in <b>30 minutes</b> instead of two to three days.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
         <div class="job-title"><span class="role">Director of Engineering and SRE</span><span class="org">, Arkose Labs, San Mateo, CA</span></div>
-        <div class="date">Aug 2024 - June 2025</div>
-        <p class="summary">Fraud detection SaaS. Owned platform engineering and SRE across reliability, cost, and security posture. Role eliminated in a company restructuring.</p>
+        <div class="date">August 2024 - June 2025</div>
+        <p class="summary">Led platform engineering and site reliability for a fraud detection SaaS platform.</p>
       </div>
       <ul>
-        <li><b>Platform re-architecture:</b> Rebuilt the platform on EKS microservices with an eBPF service mesh. It took <b>7x transaction growth in 10 months</b> and held 99.9% SLA under constant attack traffic.</li>
-        <li><b>ML detection:</b> Built TensorFlow-based detection for credential stuffing and bot activity that cut <b>false positives 65%</b> while holding a 99.8% mitigation rate, which showed up directly in renewals.</li>
-        <li><b>Incident response:</b> Cut <b>P1 resolution time 58%</b> by fixing observability and SOC signal quality. I ran high-severity incident command myself until the on-call team had the tools and process to take it over.</li>
-        <li><b>Cost and edge:</b> Brought cloud spend down <b>22%</b> without capping capacity. Moved from Cloudflare to CloudFront with Lambda@Edge and took 35% off edge latency.</li>
-        <li><b>Team:</b> Grew the group from <b>4 to 16 engineers</b> across two teams, managed 2 engineering managers, and owned the hiring plan.</li>
+        <li><b>Team leadership:</b> Grew platform engineering and SRE from four to <b>16 engineers</b> across two teams, managed two engineering managers, and owned hiring.</li>
+        <li><b>Platform scale:</b> Rebuilt the fraud detection platform on Amazon EKS. Supported <b>sevenfold transaction growth</b> in ten months while reducing cloud spend 22%.</li>
+        <li><b>Detection &amp; response:</b> Cut priority-one incident resolution time <b>58%</b> by improving observability and security alerts. Reduced false positives 65% with TensorFlow detection models while sustaining a 99.8% mitigation rate.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
-        <div class="job-title"><span class="role">Sr. Director, Product Engineering &amp; Head of SRE</span><span class="org">, F5 Inc, San Jose, CA</span></div>
-        <div class="date">Oct 2022 - April 2024</div>
-        <p class="summary">Full P&amp;L for Platform Engineering and Global SRE across F5 Distributed Cloud: 21+ PoPs, multi-cloud, security-critical.</p>
+        <div class="job-title"><span class="role">Sr. Director, Product Engineering &amp; Head of SRE</span><span class="org">, F5, San Jose, CA</span></div>
+        <div class="date">October 2022 - April 2024</div>
+        <p class="summary">Led platform engineering and global SRE for F5 Distributed Cloud, a multi-cloud networking and security platform.</p>
       </div>
       <ul>
-        <li><b>Organization:</b> Led an engineering organization of <b>55+ engineers</b> as a manager of managers, with 3 Directors and 1 Senior Manager reporting to me, and owned the hiring plan, headcount and operating budget.</li>
-        <li><b>Scale and cost:</b> The platform took <b>400% growth in attack traffic</b> and 200%+ customer growth without infrastructure spend growing to match. Annual TCO came down <b>30%</b> and feature delivery went up 40%, mostly from being strict about what we built versus what we bought.</li>
-        <li><b>Reliability:</b> Cut <b>MTTR 73%</b> and held <b>99.92%+ availability</b> after rebuilding observability on ELK, Jaeger, and ML-based anomaly detection, with blameless retrospectives behind it.</li>
-        <li><b>Compliance:</b> Worked with the CISO to get <b>FedRAMP High, PCI-DSS, and SOC 2</b> done through policy-as-code, zero-trust architecture, mutual TLS, and runtime eBPF monitoring. That opened up regulated telecom and financial services customers.</li>
-        <li><b>Multi-tenancy:</b> Led the architecture for secure multi-tenant and private-island deployments to meet data residency rules for global telecom and financial services clients.</li>
+        <li><b>Organization:</b> Owned the operating budget and headcount for platform engineering and global SRE across 21+ points of presence. Led <b>55+ engineers</b> through three directors and one senior manager.</li>
+        <li><b>Reliability:</b> Reorganized on-call coverage across regions and unified tracing and anomaly detection. Cut MTTR <b>73%</b> and sustained 99.92%+ availability as attack traffic grew 400%.</li>
+        <li><b>Cost &amp; delivery:</b> Reduced annual total cost of ownership <b>30%</b> and increased feature delivery 40% through build-versus-buy decisions for F5 Distributed Cloud.</li>
+        <li><b>Compliance:</b> Partnered with the CISO to automate audit evidence collection and embed security checks into delivery pipelines for <b>FedRAMP High</b>, PCI DSS, and SOC 2 requirements, helping F5 serve customers in regulated telecom and financial services markets.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
-        <div class="job-title"><span class="role">Architect / Technical Leader</span><span class="org">, Adobe Inc, San Jose, CA</span></div>
-        <div class="date">Aug 2018 - Oct 2022</div>
-        <p class="summary">Technical lead for the hyperscale infrastructure behind Adobe Core Search and the Sensei ML platform.</p>
+        <div class="job-title"><span class="role">Architect / Technical Leader</span><span class="org">, Adobe, San Jose, CA</span></div>
+        <div class="date">August 2018 - October 2022</div>
+        <p class="summary">Set infrastructure architecture for Adobe Core Search and the Sensei machine learning platform.</p>
       </div>
       <ul>
-        <li><b>Hyperscale infrastructure:</b> Built and ran hybrid GPU/CPU infrastructure across AWS, Azure, and on-prem serving roughly <b>30 billion API requests a day at 99.98%+ availability</b>.</li>
-        <li><b>GPU and HPC:</b> Designed the <b>NVIDIA V100 and A100 HPC clusters</b>: RDMA InfiniBand, MIG partitioning, and GPU-aware scheduling through Kubeflow and Volcano. Cluster utilization went up <b>38%</b>.</li>
-        <li><b>Search architecture:</b> Moved managed AWS Elasticsearch to a self-managed hybrid setup, <b>18 clusters and 10B+ documents at 6,000 writes/sec</b>, holding sub-5ms P95 and taking 30% off licensing.</li>
-        <li><b>Kubernetes consolidation:</b> Pulled scattered Kubernetes environments into <b>15 multi-tenant Cilium/eBPF clusters</b> and got rid of 90% of the cluster sprawl. Adobe engineering picked up the reference architecture more widely afterward.</li>
-        <li><b>Storage economics:</b> Cut cloud storage cost <b>65%</b> through lifecycle and tiering policies across search and ML pipelines, without giving up sub-5ms P95 latency.</li>
-        <li><b>Team:</b> Led 12 senior platform engineers and set the architecture direction for search and ML infrastructure used across Adobe's product portfolio.</li>
+        <li><b>Search infrastructure:</b> Led 12 senior platform engineers supporting Adobe Core Search and Sensei. The hybrid GPU/CPU platform served roughly <b>30 billion API requests daily</b> at 99.98%+ availability.</li>
+        <li><b>GPU infrastructure:</b> Designed NVIDIA V100 and A100 clusters with RDMA networking and GPU-aware scheduling. Increased cluster utilization <b>38%</b> and consolidated Kubernetes workloads into 15 multi-tenant clusters.</li>
+        <li><b>Search economics:</b> Moved 18 Elasticsearch clusters to a self-managed hybrid platform. Cut licensing costs <b>30%</b> while supporting 10B+ documents, 6,000 writes per second, and P95 latency below 5 ms.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
-        <div class="job-title"><span class="role">Tech Leader</span><span class="org">, Macys.com, San Francisco, CA</span></div>
-        <div class="date">Nov 2016 - Aug 2018</div>
+        <div class="job-title"><span class="role">Technical Leader</span><span class="org">, Macys.com, San Francisco, CA</span></div>
+        <div class="date">November 2016 - August 2018</div>
+        <p class="summary">Led platform modernization and release engineering for Macy's and Bloomingdale's.</p>
       </div>
       <ul>
-        <li><b>CI/CD platform:</b> Built the company-wide CI/CD platform on Jenkins, Spinnaker, and Kubernetes. Deployments went from <b>2-3 days to under an hour,</b> and we got to 100+ tested deploys a week.</li>
-        <li><b>Safe releases:</b> Put blue-green and canary deployments in place so revenue-critical e-commerce workloads could ship during peak retail without downtime.</li>
-        <li><b>Hybrid cloud:</b> Built hybrid cloud across GKE, AWS ECS/EKS, and on-prem VMware Tanzu with early Flux CD GitOps, which cut provisioning errors during peak traffic.</li>
-        <li><b>Team:</b> Led 15 engineers across platform modernization and delivery tooling for Macy's and Bloomingdale's.</li>
+        <li><b>Release engineering:</b> Led 15 engineers building a shared delivery platform for Macy's and Bloomingdale's. Cut deployments from two to three days to under an hour and supported <b>100+ tested deployments per week</b>.</li>
       </ul>
     </div>
 
     <h2>EARLIER EXPERIENCE</h2>
-    <p class="row"><b>2009 - 2016:</b> Workday, Chegg, RocketFuel, Adobe, Saba Software, Campus Management Corp</p>
+    <p class="row"><b>2009 - 2016:</b> Workday, Chegg, RocketFuel, Adobe, Saba Software, Campus Management Corp.</p>
     <p class="row"><b>2004 - 2009 (India):</b> Autonomy Interwoven, SDG Corporation, HCL Technologies, vCustomer</p>
 
     <h2>EDUCATION</h2>

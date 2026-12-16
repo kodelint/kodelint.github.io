@@ -1,7 +1,7 @@
 home:
   name: "Satyajit Roy"
-  role: "AI & Cloud Infrastructure Executive"
-  subhead: "I build the infrastructure that AI and search products run on GPU platforms, Kubernetes at scale, and SRE for security-critical, HIPAA-regulated systems."
+  role: "Product and Platform Engineering Leader"
+  subhead: "20+ years leading platform engineering and global SRE organizations across AI, search, SaaS, and distributed cloud."
   metrics:
     - title: "Experience"
       value: "20+ Years"
@@ -15,7 +15,7 @@ home:
     - "Leadership of global engineering organizations"
     - "Architecting hyperscale systems"
     - "Turning reactive engineering into proactive, high‑velocity excellence"
-    - "Delivering 20-77% cloud cost reductions via FinOps"
+    - "Delivering 22-77% cloud cost reductions via FinOps"
     - "Scaling AI/ML and High-Performance infrastructure"
     - "Bridging technical risk with strategic business value"
 
@@ -23,8 +23,8 @@ case_studies:
   - id: ai-driven-platform-engineering
     title: "AI-Driven Platform Engineering: A Platform That Fixes Itself, Safely"
     outcome: "Self-healing platform operations, 24/7, with humans approving only the risky changes"
-    context: "Mandolin runs healthcare AI on a multi-cluster GKE platform under HIPAA. Alerts, failed builds, PR reviews and questions from engineers show up at all hours."
-    role: "Head of Engineering and Infrastructure, Mandolin"
+    context: "Mandolin runs healthcare AI on a multi-cluster GKE platform under HIPAA and SOC 2 Type II. Alerts, failed builds, PR reviews and questions from engineers show up at all hours."
+    role: "Head of Platform Engineering, Mandolin"
     problem: "Every alert waited for a person to notice it. Known issues were rediscovered each time they came back. And nobody wanted an AI agent with free write access to production."
     constraints: "PHI in logs, production access and strict change control. The AI could not hold a single write credential."
     solution:
@@ -52,11 +52,11 @@ case_studies:
 
   - id: platform-modernization-gitops
     title: "Zero to Production-Grade: Rebuilding Mandolin's Cloud Platform"
-    outcome: "$2.3M a year saved, 77% lower infrastructure cost, zero downtime"
-    context: "Mandolin is a healthcare AI startup ($40M Series A, Greylock) serving enterprise healthcare customers under HIPAA and GDPR."
-    role: "Head of Engineering and Infrastructure, Mandolin"
+    outcome: "$2.3M projected annual savings, 77% lower monthly spend, SOC 2 Type II passed"
+    context: "Mandolin is a Series A healthcare AI company serving enterprise healthcare customers under HIPAA, GDPR, and SOC 2 Type II."
+    role: "Head of Platform Engineering, Mandolin"
     problem: "Four deployment systems and no source of truth. Every service sat on a public endpoint, credentials were scattered through the code, and there was no disaster recovery plan. Builds took 45 minutes and developers could not ship on their own."
-    constraints: "No production downtime, live healthcare customers throughout, and HIPAA and GDPR from day one."
+    constraints: "No production downtime, live healthcare customers throughout, and HIPAA, GDPR, and SOC 2 Type II compliance."
     solution:
       - "<strong>One platform instead of four.</strong> Multi-cluster GKE across 4 GCP projects, with self-hosted ArgoCD, Argo Workflows and BuildKit in place of managed SaaS."
       - "<strong>Private by default.</strong> Internal load balancers, per-tenant mTLS, Workload Identity and Secret Manager. No static credentials left."
@@ -64,9 +64,10 @@ case_studies:
       - "<strong>AI as a force multiplier.</strong> Resolve.ai for incident triage, Pulumi Neo for infrastructure code, and an OCR pipeline that removed manual data entry from prior-auth intake."
       - "<strong>PHI never reaches a model.</strong> Every model call goes through one LiteLLM gateway on GKE. Presidio redacts PHI inside the cluster before the request reaches Vertex AI, and OpenTelemetry traces every call."
       - "<strong>An in-house ML platform.</strong> Training pipelines, QLoRA fine-tuning of Qwen2.5-Coder on our own codebase, eval harnesses, and LangGraph workflows that take a ticket and open a pull request."
-      - "<strong>Guardrails and cost tracking.</strong> OPA/Kyverno policies, Wiz and Snyk scanning, and Kubecost with BigQuery for FinOps."
+      - "<strong>HIPAA, SOC 2 Type II, and FinOps guardrails.</strong> Implemented infrastructure and security controls for HIPAA workloads and led Mandolin's SOC 2 Type II examination work, backed by OPA/Kyverno policies, Wiz and Snyk scanning, and Kubecost with BigQuery."
     impact:
-      - "<strong>$2.3M a year saved</strong>: monthly spend cut 77%, from $250K to $57K, while the platform kept growing."
+      - "<strong>$2.3M projected annual savings</strong>: monthly spend cut 77%, from $250K to $57K, while the platform kept growing."
+      - "<strong>SOC 2 Type II passed</strong>: led the infrastructure and security work for Mandolin's examination alongside HIPAA controls."
       - "<strong>40% faster incident recovery</strong> with AI-driven triage."
       - "<strong>2x faster CI</strong> (45 to 23 minutes) and <strong>new tenants live in 30 minutes</strong> instead of 2-3 days."
       - "<strong>Disaster recovery under 10 minutes</strong>, up from no plan at all, with zero public endpoints."
@@ -202,7 +203,7 @@ case_studies:
     title: "CI/CD and Platform Modernization at Macys.com"
     outcome: "Deploys from days to under an hour, with near-zero downtime"
     context: "Macy's needed to ship faster without putting peak retail season at risk."
-    role: "Tech Leader"
+    role: "Technical Leader"
     problem: "Slow, manual, risky deploys caused downtime exactly when revenue mattered most."
     constraints: "High-traffic retail, legacy on-prem systems, and workloads split across clouds."
     solution:
@@ -251,16 +252,16 @@ leadership:
     - label: "Promotion"
       value: "30%+ promoted"
     - label: "Leadership Scope"
-      value: "Manager of Managers (3+ Directors)"
+      value: "Manager of Managers (3 Directors, 1 Sr. Manager)"
   programs:
     - title: "Platform Architecture & HPC Modernization"
       desc: "Engineered next‑generation hybrid HPC and multi‑cloud platforms at Adobe and F5, integrating GPU‑accelerated AI/ML infrastructure, RDMA‑powered HPC clusters, and unified Kubernetes architectures to support 30B+ daily requests, hyperscale search, and global networking systems."
     - title: "Global SRE Operating Model"
       desc: "Redesigned SRE into a follow‑the‑sun global organization with unified tooling, consistent incident response, and cross‑regional ownership, reducing burnout, improving reliability, and enabling 24/7 operational excellence across 21+ global PoPs."
     - title: "FinOps & Cloud Efficiency Governance"
-      desc: "Built a cost‑aware engineering culture by implementing FinOps governance, real‑time cost visibility, and architectural optimization strategies that delivered 22–65% cloud savings across organizations without slowing product velocity."
+      desc: "Built a cost‑aware engineering culture by implementing FinOps governance, real‑time cost visibility, and architectural optimization strategies that delivered 22–77% cloud savings across organizations without slowing product velocity."
     - title: "Security & Compliance Automation"
-      desc: "Delivered FedRAMP High, PCI‑DSS, and SOC 2 compliance by embedding zero‑trust, policy‑as‑code, mutual TLS, and runtime eBPF monitoring directly into platform architecture, turning compliance from a bottleneck into a competitive advantage."
+      desc: "Delivered HIPAA, SOC 2 Type II, FedRAMP High, and PCI DSS compliance by embedding zero‑trust, policy‑as‑code, mutual TLS, and runtime eBPF monitoring directly into platform architecture, turning compliance from a bottleneck into a competitive advantage."
     - title: "Observability Modernization"
       desc: "Re‑architected observability stacks using ELK, Jaeger, OpenTelemetry, and ML‑based anomaly detection to create a unified, signal‑rich platform that reduced MTTR by up to 73% and enabled proactive detection of reliability risks."
     - title: "SRE On-Call Model"
@@ -358,35 +359,35 @@ oss:
     tags: ["Rust", "Git", "CLI"]
 
 resume:
-  summary: "I build the infrastructure that AI and search products run on GPU platforms, Kubernetes at scale, and global SRE with full P&L for security-critical SaaS."
+  summary: "Product and platform engineering leader with 20+ years leading teams and building platforms across AI, search, SaaS, and distributed cloud—from 55+ global engineers at F5 and 30B daily API requests at Adobe to Mandolin's HIPAA and SOC 2 Type II healthcare AI platform."
   experience:
     - company: "Mandolin"
-      role: "Head of Engineering and Infrastructure"
+      role: "Head of Platform Engineering"
       date: "March 2026 — Present"
       points:
-        - "Built infrastructure team from scratch to 20 engineers; 77% reduction in monthly infra spend ($250K → $57K) via FinOps (Kubecost + BigQuery)."
-        - "40% MTTR reduction using Resolve.ai AI incident triage; zero-downtime multi-cluster GKE migration off Cloud Run."
+        - "Rebuilt healthcare AI platform on multi-cluster GKE across four GCP projects; cut monthly spend 77% ($250K → $57K) with $2.3M projected annual savings."
+        - "Led infrastructure and security work for passed SOC 2 Type II examination under HIPAA; cut MTTR 40% with AI incident triage and built a PHI-redacting model gateway."
     - company: "Arkose Labs"
-      role: "Director of Engineering & SRE"
+      role: "Director of Engineering and SRE"
       date: "Aug 2024 — June 2025"
       points:
-        - "Modernized the platform to support 7x transaction growth."
-        - "Established FinOps governance reducing cloud spend by 22%."
-    - company: "F5 Inc"
-      role: "Sr. Director of Product Engineering & Head of SRE"
+        - "Grew platform engineering and SRE from 4 to 16 engineers across two teams, managing two engineering managers."
+        - "Rebuilt fraud detection platform on Amazon EKS supporting 7x transaction growth in 10 months while reducing cloud spend 22%."
+    - company: "F5"
+      role: "Sr. Director, Product Engineering & Head of SRE"
       date: "Oct 2022 — Apr 2024"
       points:
-        - "Led 55+ engineers and reduced MTTR by 73%."
-        - "Owned strategy for a 21+ PoP global networking platform."
-    - company: "Adobe Inc"
+        - "Led 55+ engineers across 21+ global PoPs through three directors and one senior manager; cut MTTR 73% at 99.92%+ availability."
+        - "Reduced annual TCO 30%, increased feature delivery 40%, and automated FedRAMP High, PCI DSS, and SOC 2 compliance."
+    - company: "Adobe"
       role: "Architect / Technical Leader"
       date: "Aug 2018 — Oct 2022"
       points:
-        - "Architected hybrid GPU/CPU infrastructure for hyperscale ML/AI."
-        - "Optimized HPC clusters, increasing utilization by 38%."
+        - "Led 12 senior platform engineers supporting hybrid GPU/CPU infrastructure serving ~30B API requests daily at 99.98%+ availability."
+        - "Designed NVIDIA V100/A100 RDMA clusters (+38% utilization) and moved 18 Elasticsearch clusters to a self-managed hybrid platform (-30% licensing)."
     - company: "Macys.com"
-      role: "Tech Leader"
+      role: "Technical Leader"
       date: "Nov 2016 — Aug 2018"
       points:
-        - "Led company-wide CI/CD modernization reducing deployment time by 90%."
-        - "Designed hybrid cloud architecture for e-commerce scale."
+        - "Led 15 engineers building a shared delivery platform for Macy's and Bloomingdale's."
+        - "Cut deployments from 2–3 days to under an hour, supporting 100+ tested deployments per week."

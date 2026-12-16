@@ -35,7 +35,7 @@ description: Get in touch with Satyajit Roy Choudhury regarding engineering lead
     <p style="margin-bottom: 3rem; color: var(--color-text);">Preferred method of contact is via LinkedIn or Email.</p>
     
     <div class="c-socials">
-      <a href="mailto:talk2sroy.ch@gmail.com" title="Email">
+      <a href="mailto:emailme@sroy.tech" title="Email">
         <div class="c-social-icon-box">
           <i class="fas fa-envelope"></i>
         </div>
