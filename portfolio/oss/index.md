@@ -12,7 +12,7 @@ description: Open source contributions and projects.
 
   <div class="p-section" style="padding-top: 1rem;">
     <div class="p-grid-2">
-      {% for project in site.data.portfolio.oss limit:4 %}
+      {% for project in site.data.portfolio.oss %}
       <div class="p-card">
         <h3 class="p-card-title">{{ project.title }}</h3>
         <p style="margin-bottom: 1rem;">{{ project.problem }}</p>

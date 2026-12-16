@@ -1,21 +1,22 @@
 ---
 layout: portfolio
-title: Executive Portfolio
-description: Engineering leader specializing in hyperscale AI/ML infrastructure, SRE, and cloud cost optimization.
+title: Portfolio
+description: Product and platform engineering leader specializing in AI & cloud infrastructure, Kubernetes at scale, and global SRE.
 ---
 
 <!-- Hero Section -->
-<section class="p-hero" style="padding-bottom: 5rem;">
+<section class="p-hero">
   <div class="p-container">
-    <div class="hero-grid" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: left;">
+    <div class="hero-grid">
       <!-- Left Column: Primary Content -->
       <div class="hero-content">
         <h1 class="p-name" style="margin-top: 0; margin-bottom: 0.5rem;">Satyajit Roy</h1>
         <h2 class="p-role-subtitle" style="margin-bottom: 1rem;">Product and Platform Engineering Leader | AI &amp; Cloud Infrastructure, Kubernetes at Scale, SRE</h2>
-        <p class="p-subhead" style="margin-bottom: 1.5rem;">{{ site.data.portfolio.home.subhead }}</p>
+        <p class="p-subhead" style="margin-bottom: 1.75rem;">{{ site.data.portfolio.home.subhead }}</p>
         <div class="p-cta-group">
           <a href="{{ "/portfolio/case-studies/" | relative_url }}" class="p-btn p-btn-primary">View Case Studies</a>
           <a href="{{ "/portfolio/resume/" | relative_url }}" class="p-btn p-btn-outline">View Resume</a>
+          <a href="{{ "/Resume.pdf" | relative_url }}" class="p-btn p-btn-outline" download><i class="fas fa-download" style="margin-right: 0.5rem;"></i> PDF</a>
         </div>
       </div>
       <!-- Right Column: Visual -->
@@ -68,15 +69,36 @@ description: Engineering leader specializing in hyperscale AI/ML infrastructure,
   </div>
 </section>
 
+<!-- Career Snapshot Section -->
+<section class="p-section reveal" style="padding-top: 4rem; padding-bottom: 4rem;">
+  <div class="p-container">
+    <div class="section-header">
+      <h2 class="section-title">Career Snapshot</h2>
+      <a href="{{ "/portfolio/resume/" | relative_url }}" class="section-link">Full Resume &rarr;</a>
+    </div>
+    <div class="career-timeline">
+      {% for item in site.data.portfolio.resume.experience %}
+      <div class="career-card">
+        <span class="career-date">{{ item.date }}</span>
+        <h3 class="career-company">{{ item.company }}</h3>
+        <div class="career-role">{{ item.role }}</div>
+        <p class="career-highlight">{{ item.points | first }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <!-- Case Studies Section -->
-<section class="p-section reveal" style="padding-top: 6rem; padding-bottom: 6rem;">
+<section class="p-section reveal" style="padding-top: 2rem; padding-bottom: 6rem;">
   <div class="p-container">
     <div class="section-header">
       <h2 class="section-title">Featured Case Studies</h2>
-      <a href="{{ "/portfolio/case-studies/" | relative_url }}" class="section-link">View All Work &rarr;</a>
+      <a href="{{ "/portfolio/case-studies/" | relative_url }}" class="section-link">View All {{ site.data.portfolio.case_studies | size }} Case Studies &rarr;</a>
     </div>
     <div class="cs-stack">
-      {% for case in site.data.portfolio.case_studies limit:6 %}
+      {% assign featured_cases = site.data.portfolio.case_studies | where: "featured", true %}
+      {% for case in featured_cases %}
       <div class="cs-card">
         <!-- Top Row -->
         <div class="cs-card-header">

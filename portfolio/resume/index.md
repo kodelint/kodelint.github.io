@@ -14,6 +14,9 @@ description: Professional Resume of Satyajit Roy Choudhury.
     margin: 2rem auto;
     padding: calc(34 * var(--u)) calc(37 * var(--u));
     background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(16, 52, 76, 0.08);
     box-sizing: border-box;
     font-family: "IBM Plex Sans", sans-serif;
     font-size: calc(9.375 * var(--u));
@@ -46,22 +49,35 @@ description: Professional Resume of Satyajit Roy Choudhury.
   .resume-container li::before { content: "•"; position: absolute; left: calc(-9.2 * var(--u)); color: #14171b; }
   .resume-container .row { margin-bottom: calc(3.5 * var(--u)); }
 
+  .resume-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.5rem 0 0.5rem;
+  }
+
   @media (max-width: 640px) {
-    .resume-container { --u: 1.15pt; padding: calc(20 * var(--u)) 16px; margin: 1rem auto; }
+    .resume-container { --u: 1.05pt; padding: calc(20 * var(--u)) 16px; margin: 1rem auto; }
+    .resume-container .contact { line-height: 1.6; }
   }
 
   @media print {
-    body { margin: 0; padding: 0; }
-    .resume-container { --u: 1pt; margin: 0; padding: 0; max-width: 100%; box-shadow: none; border: none; line-height: 1.28; }
-    .p-nav, .p-footer, .p-btn, .p-section:first-child { display: none !important; }
+    body { margin: 0; padding: 0; background: #ffffff; }
+    .resume-container { --u: 1pt; margin: 0; padding: 0; max-width: 100%; box-shadow: none; border: none; border-radius: 0; line-height: 1.28; }
+    .p-nav, .p-footer, .p-btn, .resume-actions, .p-mobile-sticky-cta { display: none !important; }
   }
 </style>
 
 <div class="p-container">
-  <div class="p-section" style="text-align: center; border-bottom: none; padding: 1rem 0;">
+  <div class="resume-actions">
     <a href="{{ "/Resume.pdf" | relative_url }}" class="p-btn p-btn-primary" download>
       <i class="fas fa-download" style="margin-right: 0.5rem;"></i> Download PDF Resume
     </a>
+    <button type="button" class="p-btn p-btn-outline" onclick="window.print()">
+      <i class="fas fa-print" style="margin-right: 0.5rem;"></i> Print
+    </button>
   </div>
 
   <div class="resume-container">

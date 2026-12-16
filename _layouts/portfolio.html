@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title }} | Satyajit Roy - Engineering Executive</title>
+  <title>{{ page.title }} | Satyajit Roy — Product &amp; Platform Engineering Leader</title>
+  <link rel="icon" href="{{ "/assets/favicons/favicon.ico" | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/favicons/favicon-32x32.png" | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ "/assets/favicons/apple-touch-icon.png" | relative_url }}">
   
-  {% seo %}
+  {% seo title=false %}
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/portfolio.css">
@@ -36,8 +39,8 @@
         <a href="{{ "/portfolio/case-studies/" | relative_url }}" class="p-link {% if page.url contains 'case-studies' %}active{% endif %}">Case Studies</a>
         <a href="{{ "/portfolio/writing/" | relative_url }}" class="p-link {% if page.url contains 'writing' %}active{% endif %}">Writing</a>
         <a href="{{ "/portfolio/oss/" | relative_url }}" class="p-link {% if page.url contains 'oss' %}active{% endif %}">OSS</a>
-        <a href="{{ "/portfolio/resume/" | relative_url }}" class="p-nav-btn-outline">Resume</a>
-        <a href="{{ "/portfolio/contact/" | relative_url }}" class="p-nav-btn-primary">Contact</a>
+        <a href="{{ "/portfolio/resume/" | relative_url }}" class="p-nav-btn-outline {% if page.url contains 'resume' %}active{% endif %}">Resume</a>
+        <a href="{{ "/portfolio/contact/" | relative_url }}" class="p-nav-btn-primary {% if page.url contains 'contact' %}active{% endif %}">Contact</a>
       </div>
     </div>
   </nav>
@@ -52,13 +55,17 @@
       <p style="margin-bottom: 2rem; color: var(--color-text-light);">Building the platforms that power the future.</p>
       
       <div class="p-social-links">
-        <a href="https://www.linkedin.com/in/satyajitroychoudhury/" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a href="https://github.com/kodelint" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://twitter.com/__initialized__" target="_blank"><i class="fab fa-x-twitter"></i></a>
-        <a href="mailto:emailme@sroy.tech"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/satyajitroychoudhury/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/kodelint" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://twitter.com/__initialized__" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="mailto:emailme@sroy.tech" aria-label="Email"><i class="fas fa-envelope"></i></a>
       </div>
+
+      <p style="margin-top: 1.75rem; font-size: 0.9rem; color: var(--color-text-light);">
+        <a href="{{ "/" | relative_url }}" class="p-footer-backlink">Visit Personal Blog (sroy.tech) &rarr;</a>
+      </p>
       
-      <p style="margin-top: 3rem; font-size: 0.85rem; color: var(--color-text-light);">&copy; {{ site.time | date: '%Y' }} Satyajit Roy. All rights reserved.</p>
+      <p style="margin-top: 1.25rem; font-size: 0.85rem; color: var(--color-text-light);">&copy; {{ site.time | date: '%Y' }} Satyajit Roy. All rights reserved.</p>
     </div>
   </footer>
 
@@ -67,25 +74,26 @@
   </div>
 
   <script>
-    // Scroll Reveal Animation
+    // Scroll Reveal Animation using IntersectionObserver
     document.addEventListener('DOMContentLoaded', () => {
       const reveals = document.querySelectorAll('.reveal');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        const elementVisible = 150;
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('active'));
+        return;
+      }
 
-        reveals.forEach((reveal) => {
-          const elementTop = reveal.getBoundingClientRect().top;
-          if (elementTop < windowHeight - elementVisible) {
-            reveal.classList.add('active');
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
           }
         });
-      };
+      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
 
-      window.addEventListener('scroll', revealOnScroll);
-      // Trigger once on load
-      revealOnScroll();
+      reveals.forEach((el) => observer.observe(el));
     });
   </script>
 </body>

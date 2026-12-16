@@ -157,7 +157,8 @@ a {
   transition: all 0.2s ease;
 }
 
-.p-nav-btn-outline:hover {
+.p-nav-btn-outline:hover,
+.p-nav-btn-outline.active {
   border-color: var(--color-heading);
   background: white;
 }
@@ -172,21 +173,22 @@ a {
   transition: all 0.2s ease;
 }
 
-.p-nav-btn-primary:hover {
+.p-nav-btn-primary:hover,
+.p-nav-btn-primary.active {
   background-color: var(--color-accent);
   color: white;
   transform: translateY(-1px);
 }
 
 .p-hero {
-  padding: 2rem 0; 
+  padding: 3.5rem 0 4.5rem;
   background: var(--color-bg);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 4rem;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4.5rem;
   align-items: center;
 }
 
@@ -509,6 +511,16 @@ a {
 .p-social-links a { color: var(--color-text-light); }
 .p-social-links a:hover { color: var(--color-heading); }
 
+.p-footer-backlink {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.p-footer-backlink:hover {
+  color: var(--color-heading);
+  text-decoration: underline;
+}
+
 .c-socials {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -641,6 +653,7 @@ a {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 96px;
 }
 
 .cs-card::before {
@@ -820,10 +833,143 @@ a {
   gap: 1.5rem;
 }
 
+/* Career Timeline / Snapshot */
+.career-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.career-card {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.career-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+  border-top-color: var(--color-heading);
+}
+
+.career-date {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-light);
+  margin-bottom: 0.4rem;
+}
+
+.career-company {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-bottom: 0.2rem;
+}
+
+.career-role {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 0.85rem;
+}
+
+.career-highlight {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  margin-top: auto;
+}
+
+/* Case Study Filter Bar */
+.cs-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+
+.cs-filter-btn {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: white;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cs-filter-btn:hover {
+  border-color: var(--color-heading);
+  color: var(--color-heading);
+}
+
+.cs-filter-btn.active {
+  background: var(--color-heading);
+  border-color: var(--color-heading);
+  color: white;
+}
+
+/* Direct Email Copy Bar (Contact) */
+.contact-email-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-email-text {
+  font-weight: 700;
+  color: var(--color-heading);
+  font-size: 1rem;
+}
+
+.contact-copy-btn {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+  color: var(--color-heading);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.contact-copy-btn:hover {
+  background: var(--color-heading);
+  border-color: var(--color-heading);
+  color: white;
+}
+
+@media (max-width: 1024px) {
+  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid { gap: 2.5rem; }
+}
+
 @media (max-width: 768px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
   .hero-visual { display: none; }
-  .p-name { font-size: 3rem; }
+  .p-hero { padding: 2.5rem 0 3rem; }
+  .p-name { font-size: 2.75rem; }
   .impact-grid { grid-template-columns: 1fr; }
   .cs-card-body { grid-template-columns: 1fr; gap: 1.5rem; }
   .cs-card-header { flex-direction: column; gap: 0.5rem; }
@@ -839,8 +985,9 @@ a {
   .p-metric-item { min-width: 45%; }
   .p-why-grid { grid-template-columns: 1fr; }
   .p-nav-inner { flex-direction: column; gap: 1rem; height: auto; padding: 1rem; }
-  .p-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .p-links { gap: 0.85rem; flex-wrap: wrap; justify-content: center; }
   .c-socials { grid-template-columns: 1fr; }
+  .lead-mission-card { padding: 2rem; }
 }
 
 .cs-detail {
@@ -1015,8 +1162,8 @@ a {
 
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s ease-out;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
 .reveal.active {
@@ -1024,8 +1171,12 @@ a {
   transform: translateY(0);
 }
 
-@media (max-width: 1024px) {
-  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .p-mobile-sticky-cta {

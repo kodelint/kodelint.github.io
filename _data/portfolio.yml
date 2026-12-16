@@ -21,6 +21,8 @@ home:
 
 case_studies:
   - id: ai-driven-platform-engineering
+    company: "Mandolin"
+    featured: true
     title: "AI-Driven Platform Engineering: A Platform That Fixes Itself, Safely"
     outcome: "Self-healing platform operations, 24/7, with humans approving only the risky changes"
     context: "Mandolin runs healthcare AI on a multi-cluster GKE platform under HIPAA and SOC 2 Type II. Alerts, failed builds, PR reviews and questions from engineers show up at all hours."
@@ -51,6 +53,8 @@ case_studies:
     tags: ["AI Agents", "AIOps", "Platform Security", "Auto-Remediation", "GitOps"]
 
   - id: platform-modernization-gitops
+    company: "Mandolin"
+    featured: true
     title: "Zero to Production-Grade: Rebuilding Mandolin's Cloud Platform"
     outcome: "$2.3M projected annual savings, 77% lower monthly spend, SOC 2 Type II passed"
     context: "Mandolin is a Series A healthcare AI company serving enterprise healthcare customers under HIPAA, GDPR, and SOC 2 Type II."
@@ -82,6 +86,8 @@ case_studies:
     tags: ["GitOps", "GKE", "Healthcare", "AI Tools", "Platform Engineering"]
 
   - id: adobe-hyperscale
+    company: "Adobe"
+    featured: true
     title: "Hyperscale ML and Search Platform at Adobe"
     outcome: "30B+ requests a day at 99.98% availability, cluster utilization up 38%"
     context: "Adobe Core Search and Sensei are the intelligence layer behind Adobe's flagship products."
@@ -100,12 +106,11 @@ case_studies:
     lessons:
       - "GPU-aware scheduling is what separates expensive hardware from efficient hardware."
       - "Hybrid cloud is harder to run, but it pays back in elasticity and cost control."
-    artifacts:
-      - text: "Architecture Diagram"
-        link: "#"
+    artifacts: []
     tags: ["AI/ML", "HPC", "Kubernetes"]
 
   - id: adobe-elasticsearch-consolidation
+    company: "Adobe"
     title: "Elasticsearch Consolidation at Adobe"
     outcome: "30% lower licensing cost, worth millions a year"
     context: "Adobe search ran on 18+ managed Elasticsearch clusters, all on different versions."
@@ -123,12 +128,12 @@ case_studies:
     lessons:
       - "Standardize first. Cost savings follow."
       - "Open source gives you negotiating power and a way out of lock-in."
-    artifacts:
-      - text: "Migration Strategy"
-        link: "#"
+    artifacts: []
     tags: ["Elasticsearch", "Open Source", "Cost Optimization"]
 
   - id: f5-sre-transformation
+    company: "F5"
+    featured: true
     title: "Global SRE Operating Model at F5"
     outcome: "55+ engineers, MTTR down 73%"
     context: "F5 Distributed Cloud runs global multi-cloud networking and security for enterprises."
@@ -147,12 +152,11 @@ case_studies:
     lessons:
       - "Fix trust and clarity before buying tools."
       - "At enterprise speed, compliance only scales as code."
-    artifacts:
-      - text: "SRE Handbook"
-        link: "#"
+    artifacts: []
     tags: ["SRE", "Transformation", "Compliance"]
 
   - id: f5-security-compliance
+    company: "F5"
     title: "FedRAMP High and Zero Trust at F5"
     outcome: "FedRAMP High, PCI-DSS and SOC 2 across 21+ global PoPs"
     context: "Federal and regulated enterprise customers needed the highest security bar from F5 Distributed Cloud."
@@ -170,12 +174,11 @@ case_studies:
     lessons:
       - "Security is part of the architecture, not a checkbox."
       - "Automated compliance is the only kind that scales."
-    artifacts:
-      - text: "Compliance Framework"
-        link: "#"
+    artifacts: []
     tags: ["Security", "FedRAMP", "Zero-Trust"]
 
   - id: arkose-finops
+    company: "Arkose Labs"
     title: "Platform Modernization and FinOps at Arkose Labs"
     outcome: "7x transaction growth on 22% less cloud spend"
     context: "Arkose Labs stops fraud in real time, under attack traffic nobody can predict."
@@ -194,12 +197,11 @@ case_studies:
     lessons:
       - "FinOps works only when engineering owns the cost model."
       - "eBPF gives you observability without the sidecar tax."
-    artifacts:
-      - text: "FinOps Strategy"
-        link: "#"
+    artifacts: []
     tags: ["FinOps", "Modernization", "eBPF"]
 
   - id: macys-platform
+    company: "Macys.com"
     title: "CI/CD and Platform Modernization at Macys.com"
     outcome: "Deploys from days to under an hour, with near-zero downtime"
     context: "Macy's needed to ship faster without putting peak retail season at risk."
@@ -221,6 +223,7 @@ case_studies:
     tags: ["CI/CD", "Kubernetes", "Hybrid Cloud"]
 
   - id: early-career
+    company: "Earlier Career"
     title: "Early Career: Distributed Systems Foundations"
     outcome: "12 years building SaaS and distributed systems"
     context: "Engineering roles at Workday, Chegg, RocketFuel, Adobe and others."
@@ -240,44 +243,36 @@ case_studies:
 
 leadership:
   philosophy:
-    mission: "Leadership is about removing friction technical, organizational, and cultural. So teams can move fast with clarity and confidence."
+    mission: "Leadership is about removing friction—technical, organizational, and cultural—so teams can move fast with clarity and confidence."
     hiring: "Ownership creates growth. I build teams where engineers own their services end‑to‑end, operate with autonomy, and have transparent paths to become senior leaders, architects, and managers. I invest heavily in mentorship, psychological safety, and clear expectations."
     balance: "Reliability is a first‑class feature. Embedding SRE principles early prevents firefighting later and creates a culture of sustainable delivery."
-    excellence: "Operational excellence is a mindset, not a checklist. I foster cultures where 'blameless' is more than a buzzword, it's how we learn. By treating every incident as a data point and every failure as an opportunity to harden our systems, we build resilience that is baked into our DNA."
+    excellence: "Operational excellence is a mindset, not a checklist. I foster cultures where 'blameless' is more than a buzzword—it's how we learn. By treating every incident as a data point and every failure as an opportunity to harden our systems, we build resilience directly into our DNA."
   metrics:
+    - label: "Global Org Leadership"
+      value: "55+ Engineers (3 Directors, 1 Sr. Manager)"
+    - label: "FinOps Impact"
+      value: "77% Infra Spend Cut at Mandolin"
+    - label: "Reliability Impact"
+      value: "73% MTTR Reduction at F5"
     - label: "Team Scaling"
-      value: "7 to 55+ engineers"
-    - label: "Retention"
-      value: "<10% attrition"
-    - label: "Promotion"
-      value: "30%+ promoted"
-    - label: "Leadership Scope"
-      value: "Manager of Managers (3 Directors, 1 Sr. Manager)"
+      value: "4 to 16 Engineers at Arkose Labs"
   programs:
-    - title: "Platform Architecture & HPC Modernization"
-      desc: "Engineered next‑generation hybrid HPC and multi‑cloud platforms at Adobe and F5, integrating GPU‑accelerated AI/ML infrastructure, RDMA‑powered HPC clusters, and unified Kubernetes architectures to support 30B+ daily requests, hyperscale search, and global networking systems."
+    - title: "AI-Driven Platform Operations & Guardrails"
+      desc: "Built 24/7 autonomous incident triage and infrastructure PR review backed by a read-only agent model, a credential broker, mandatory human approval for production changes, and in-cluster PHI redaction."
+    - title: "Platform Architecture & GPU/HPC Modernization"
+      desc: "Engineered hybrid GPU/CPU and multi-cloud platforms across AWS, Azure, GCP, and on-prem—integrating NVIDIA V100/A100 RDMA clusters and multi-tenant Kubernetes to serve roughly 30B daily API requests."
     - title: "Global SRE Operating Model"
-      desc: "Redesigned SRE into a follow‑the‑sun global organization with unified tooling, consistent incident response, and cross‑regional ownership, reducing burnout, improving reliability, and enabling 24/7 operational excellence across 21+ global PoPs."
+      desc: "Redesigned SRE into a follow‑the‑sun global organization with unified observability, blameless retrospectives, and clear escalation paths—cutting MTTR 73% across 21+ global PoPs."
     - title: "FinOps & Cloud Efficiency Governance"
-      desc: "Built a cost‑aware engineering culture by implementing FinOps governance, real‑time cost visibility, and architectural optimization strategies that delivered 22–77% cloud savings across organizations without slowing product velocity."
-    - title: "Security & Compliance Automation"
-      desc: "Delivered HIPAA, SOC 2 Type II, FedRAMP High, and PCI DSS compliance by embedding zero‑trust, policy‑as‑code, mutual TLS, and runtime eBPF monitoring directly into platform architecture, turning compliance from a bottleneck into a competitive advantage."
-    - title: "Observability Modernization"
-      desc: "Re‑architected observability stacks using ELK, Jaeger, OpenTelemetry, and ML‑based anomaly detection to create a unified, signal‑rich platform that reduced MTTR by up to 73% and enabled proactive detection of reliability risks."
-    - title: "SRE On-Call Model"
-      desc: "Transformed on‑call from reactive firefighting into a sustainable, data‑driven operating model with clear ownership, predictable escalation paths, and SLO‑aligned decision frameworks."
-    - title: "Incident Command"
-      desc: "Established an Incident Command Academy that standardized calm, structured, high‑stakes response, dramatically reducing MTTR and improving cross‑team coordination during critical events."
-    - title: "Mentoring Framework"
-      desc: "Launched a 'Tour of Duty' leadership pipeline that rotates engineers through platform, SRE, and product teams, building cross‑functional empathy, accelerating senior‑level readiness, and strengthening organizational resilience."
-    - title: "Technical Roadmapping & OKRs"
-      desc: "Translated Board and C-suite priorities into multi-quarter engineering roadmaps and OKRs, aligning Cloud, SRE, and core product teams to deliver unified releases across complex portfolios."
-    - title: "Build vs Buy Strategy"
-      desc: "Led complex evaluations and vendor POCs across cloud, edge, and observability platforms, balancing in-house IP development with best-of-breed vendor solutions to optimize TCO."
-    - title: "Hybrid Cloud Architecture"
-      desc: "Designed and implemented robust hybrid cloud strategies spanning AWS, Azure, GCP, and on-prem environments—enabling consistent workload execution and financial elasticity at scale."
-    - title: "SLO-Based Release Governance"
-      desc: "Introduced data-driven release gates based on Service Level Objectives (SLOs), balancing the need for rapid feature delivery with the absolute requirement for system stability."
+      desc: "Embedded cost ownership directly into engineering workflows through real-time attribution and architecture right-sizing, delivering 22–77% cloud savings without slowing product delivery."
+    - title: "Security & Compliance as Code"
+      desc: "Delivered HIPAA, SOC 2 Type II, FedRAMP High, and PCI DSS compliance by embedding zero‑trust networking, policy‑as‑code, mutual TLS, runtime eBPF monitoring, and automated audit evidence into CI/CD."
+    - title: "Incident Command & Sustainable On-Call"
+      desc: "Replaced hero culture and reactive firefighting with structured incident command, SLO-based release gates, and predictable on-call rotations that lower burnout and improve recovery times."
+    - title: "Build vs. Buy & Technical Roadmapping"
+      desc: "Translated board and executive priorities into multi-quarter platform roadmaps, applying disciplined build-versus-buy decisions that cut annual TCO 30% and increased feature delivery 40%."
+    - title: "Engineering Growth & Mentorship"
+      desc: "Built cross-functional leadership pipelines and mentorship programs—growing senior engineers, engineering managers, and directors with clear ownership and career progression."
 
 writing:
   - title: "The Matryoshka Dolls of Modern Networking: A Technical Evolution"

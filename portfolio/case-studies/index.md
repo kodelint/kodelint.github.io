@@ -7,13 +7,22 @@ description: Deep dives into SRE transformation, hyperscale ML infra, and cost o
 <div class="p-container">
   <div class="p-section" style="border-bottom: none; padding-bottom: 1rem;">
     <h1>Engineering Case Studies</h1>
-    <p class="p-subhead">Strategic technical initiatives delivered at enterprise scale.</p>
+    <p class="p-subhead" style="margin-bottom: 0;">Strategic technical initiatives delivered at enterprise scale.</p>
+    <div class="cs-filter-bar" role="group" aria-label="Filter case studies by company">
+      <button type="button" class="cs-filter-btn active" data-filter="all">All ({{ site.data.portfolio.case_studies | size }})</button>
+      <button type="button" class="cs-filter-btn" data-filter="Mandolin">Mandolin</button>
+      <button type="button" class="cs-filter-btn" data-filter="F5">F5</button>
+      <button type="button" class="cs-filter-btn" data-filter="Adobe">Adobe</button>
+      <button type="button" class="cs-filter-btn" data-filter="Arkose Labs">Arkose Labs</button>
+      <button type="button" class="cs-filter-btn" data-filter="Macys.com">Macys.com</button>
+      <button type="button" class="cs-filter-btn" data-filter="Earlier Career">Earlier Career</button>
+    </div>
   </div>
 
-  <div class="p-section" style="padding-top: 1rem; padding-bottom: 5rem;">
+  <div class="p-section" style="padding-top: 1.5rem; padding-bottom: 5rem;">
     <div class="cs-stack">
       {% for case in site.data.portfolio.case_studies %}
-      <div id="{{ case.id }}" class="cs-card">
+      <div id="{{ case.id }}" class="cs-card" data-company="{{ case.company }}">
         <!-- Top Row: Match Home Page exactly -->
         <div class="cs-card-header">
           <h2 class="cs-card-title">{{ case.title }}</h2>
@@ -75,3 +84,29 @@ description: Deep dives into SRE transformation, hyperscale ML infra, and cost o
     </div>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.cs-filter-btn');
+    const cards = document.querySelectorAll('.cs-card[data-company]');
+
+    const applyFilter = (company) => {
+      buttons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === company);
+      });
+      cards.forEach((card) => {
+        const match = company === 'all' || card.dataset.company === company;
+        card.style.display = match ? '' : 'none';
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    // If navigating directly to an anchor, ensure all cards are visible
+    if (window.location.hash) {
+      applyFilter('all');
+    }
+  });
+</script>
