@@ -15,7 +15,6 @@ description: Deep dives into SRE transformation, hyperscale ML infra, and cost o
       <button type="button" class="cs-filter-btn" data-filter="Adobe">Adobe</button>
       <button type="button" class="cs-filter-btn" data-filter="Arkose Labs">Arkose Labs</button>
       <button type="button" class="cs-filter-btn" data-filter="Macys.com">Macys.com</button>
-      <button type="button" class="cs-filter-btn" data-filter="Earlier Career">Earlier Career</button>
     </div>
   </div>
 

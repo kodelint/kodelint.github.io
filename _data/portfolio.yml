@@ -219,43 +219,24 @@ case_studies:
   - id: macys-platform
     company: "Macys.com"
     title: "CI/CD and Platform Modernization at Macys.com"
-    outcome: "Deploys from days to under an hour, with near-zero downtime"
-    context: "Macy's needed to ship faster without putting peak retail season at risk."
-    role: "Technical Leader"
-    problem: "Slow, manual, risky deploys caused downtime exactly when revenue mattered most."
-    constraints: "High-traffic retail, legacy on-prem systems, and workloads split across clouds."
+    outcome: "Deploys from days to under an hour, 100+ tested deployments per week"
+    context: "Macy's and Bloomingdale's needed to ship faster across retail brands without putting peak shopping seasons at risk."
+    role: "Technical Leader, Macys.com"
+    problem: "Slow, manual, risky deploys took two to three days and caused downtime exactly when retail revenue mattered most."
+    constraints: "High-traffic e-commerce, legacy on-prem systems, and workloads split across clouds."
     solution:
-      - "<strong>One pipeline.</strong> Jenkins, Spinnaker and Kubernetes for the whole company."
-      - "<strong>Safe rollouts.</strong> Blue-green and canary releases."
-      - "<strong>Hybrid cloud.</strong> GCP, AWS and VMware Tanzu running workloads the same way."
+      - "<strong>Shared delivery platform &amp; team leadership.</strong> Led 15 engineers building a company-wide CI/CD platform on Jenkins, Spinnaker, and Kubernetes for Macy's and Bloomingdale's."
+      - "<strong>Safe rollouts.</strong> Standardized blue-green and canary releases so revenue-critical workloads could ship during peak retail without downtime."
+      - "<strong>Hybrid cloud execution.</strong> Ran workloads consistently across GCP, AWS, and on-prem VMware Tanzu with early Flux CD GitOps."
     impact:
-      - "<strong>Deploys from 2-3 days to under an hour</strong>, at <strong>100+ tested deploys a week</strong>."
-      - "<strong>Near-zero downtime</strong> releases, even during peak retail season."
-      - "<strong>One platform for Macy's and Bloomingdale's</strong> across GCP, AWS and on-prem."
+      - "<strong>Deploys cut from 2–3 days to under an hour</strong>, supporting <strong>100+ tested deployments per week</strong>."
+      - "<strong>Near-zero downtime releases</strong>, even during peak retail traffic."
+      - "<strong>One shared platform for Macy's and Bloomingdale's</strong> across GCP, AWS, and on-prem, built by a 15-engineer team."
     lessons:
-      - "Standard pipelines are the backbone of developer speed."
-      - "In retail, canary releases are not optional."
+      - "Standard delivery pipelines are the backbone of developer speed."
+      - "In high-traffic retail, canary releases are not optional."
     artifacts: []
     tags: ["CI/CD", "Kubernetes", "Hybrid Cloud"]
-
-  - id: early-career
-    company: "Earlier Career"
-    title: "Early Career: Distributed Systems Foundations"
-    outcome: "12 years building SaaS and distributed systems"
-    context: "Engineering roles at Workday, Chegg, RocketFuel, Adobe and others."
-    role: "Engineering roles, 2004-2016"
-    problem: "Building distributed systems while the cloud was still taking shape."
-    constraints: "Fast-moving products and new, unproven cloud technology."
-    solution:
-      - "Built and scaled early SaaS and distributed systems."
-      - "Grew deep skills in reliability, performance and platform design."
-    impact:
-      - "<strong>Core components shipped</strong> for fast-growing SaaS products at Workday, Chegg and Adobe."
-      - "<strong>Mentored engineers and led technical initiatives</strong> across multiple companies."
-    lessons:
-      - "Distributed systems fundamentals stay the same. The tools around them keep changing."
-    artifacts: []
-    tags: ["Distributed Systems", "SaaS"]
 
 leadership:
   philosophy:
@@ -373,30 +354,35 @@ resume:
   summary: "Product and platform engineering leader with 20+ years leading teams and building platforms across AI, search, SaaS, and distributed cloud—from 55+ global engineers at F5 and 30B daily API requests at Adobe to Mandolin's HIPAA and SOC 2 Type II healthcare AI platform."
   experience:
     - company: "Mandolin"
+      case_study_id: "ai-driven-platform-engineering"
       role: "Head of Platform Engineering"
       date: "March 2026 — Present"
       points:
         - "Rebuilt healthcare AI platform on multi-cluster GKE across four GCP projects; cut monthly spend 77% ($250K → $57K) with $2.3M projected annual savings."
         - "Led infrastructure and security work for passed SOC 2 Type II examination under HIPAA; cut MTTR 40% with AI incident triage and built a PHI-redacting model gateway."
     - company: "Arkose Labs"
+      case_study_id: "arkose-finops"
       role: "Director of Engineering and SRE"
       date: "Aug 2024 — June 2025"
       points:
         - "Grew platform engineering and SRE from 4 to 16 engineers across two teams, managing two engineering managers."
         - "Rebuilt fraud detection platform on Amazon EKS supporting 7x transaction growth in 10 months while reducing cloud spend 22%."
     - company: "F5"
+      case_study_id: "f5-sre-transformation"
       role: "Sr. Director, Product Engineering & Head of SRE"
       date: "Oct 2022 — Apr 2024"
       points:
         - "Led 55+ engineers across 21+ global PoPs through three directors and one senior manager; cut MTTR 73% at 99.92%+ availability."
         - "Reduced annual TCO 30%, increased feature delivery 40%, and automated FedRAMP High, PCI DSS, and SOC 2 compliance."
     - company: "Adobe"
+      case_study_id: "adobe-hyperscale"
       role: "Architect / Technical Leader"
       date: "Aug 2018 — Oct 2022"
       points:
         - "Led 12 senior platform engineers supporting hybrid GPU/CPU infrastructure serving ~30B API requests daily at 99.98%+ availability."
         - "Designed NVIDIA V100/A100 RDMA clusters (+38% utilization) and moved 18 Elasticsearch clusters to a self-managed hybrid platform (-30% licensing)."
     - company: "Macys.com"
+      case_study_id: "macys-platform"
       role: "Technical Leader"
       date: "Nov 2016 — Aug 2018"
       points:

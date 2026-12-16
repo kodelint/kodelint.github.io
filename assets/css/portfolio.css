@@ -885,7 +885,20 @@ a {
   font-size: 0.88rem;
   line-height: 1.55;
   color: var(--color-text);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.career-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-accent);
   margin-top: auto;
+}
+
+.career-card:hover .career-link {
+  color: var(--color-heading);
+  text-decoration: underline;
 }
 
 /* Case Study Filter Bar */

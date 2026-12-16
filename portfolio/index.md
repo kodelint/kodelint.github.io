@@ -78,12 +78,13 @@ description: Product and platform engineering leader specializing in AI & cloud 
     </div>
     <div class="career-timeline">
       {% for item in site.data.portfolio.resume.experience %}
-      <div class="career-card">
+      <a href="{{ "/portfolio/case-studies/" | relative_url }}#{{ item.case_study_id }}" class="career-card">
         <span class="career-date">{{ item.date }}</span>
         <h3 class="career-company">{{ item.company }}</h3>
         <div class="career-role">{{ item.role }}</div>
         <p class="career-highlight">{{ item.points | first }}</p>
-      </div>
+        <span class="career-link">Case study &rarr;</span>
+      </a>
       {% endfor %}
     </div>
   </div>
