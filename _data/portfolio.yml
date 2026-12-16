@@ -89,116 +89,132 @@ case_studies:
     company: "Adobe"
     featured: true
     title: "Hyperscale ML and Search Platform at Adobe"
-    outcome: "30B+ requests a day at 99.98% availability, cluster utilization up 38%"
-    context: "Adobe Core Search and Sensei are the intelligence layer behind Adobe's flagship products."
-    role: "Architect & Technical Leader"
-    problem: "AI and ML workloads were outgrowing the infrastructure, pushing up latency and cost."
-    constraints: "Sub-5ms P95 latency, strict data governance, and legacy systems that could not go down."
+    outcome: "~30B daily API requests at 99.98%+ availability, 38% higher GPU cluster utilization"
+    context: "Adobe Core Search and the Sensei machine learning platform power search and AI intelligence across Adobe's flagship products."
+    role: "Architect / Technical Leader, Adobe"
+    problem: "AI, ML, and search workloads were outgrowing fragmented infrastructure across clouds and data centers, driving up latency, cluster sprawl, and hardware and storage costs."
+    constraints: "Sub-5ms P95 latency, strict enterprise data governance, multi-product tenancy, and zero downtime for flagship Adobe services."
     solution:
-      - "<strong>Hybrid by design.</strong> GPU and CPU infrastructure across AWS, Azure and on-prem HPC."
-      - "<strong>Tuned GPU clusters.</strong> NVIDIA V100 and A100 with RDMA InfiniBand, MIG partitioning and Volcano scheduling."
-      - "<strong>Fewer, better clusters.</strong> Scattered Kubernetes environments merged into one multi-tenant platform."
+      - "<strong>Hybrid GPU/CPU architecture.</strong> Designed and operated hybrid search and ML infrastructure spanning AWS, Azure, and on-prem HPC to balance elasticity with predictable performance."
+      - "<strong>Tuned NVIDIA GPU clusters.</strong> Architected NVIDIA V100 and A100 clusters with RDMA InfiniBand networking, MIG partitioning, and GPU-aware scheduling through Kubeflow and Volcano."
+      - "<strong>Multi-tenant Kubernetes consolidation.</strong> Merged scattered Kubernetes environments into 15 standardized, multi-tenant Cilium/eBPF clusters that became Adobe engineering's reference architecture."
+      - "<strong>Storage lifecycle economics.</strong> Implemented automated object storage lifecycle and tiering policies across high-volume search and ML pipelines without sacrificing tail latency."
+      - "<strong>Technical leadership across teams.</strong> Led 12 senior platform engineers setting shared infrastructure architecture and standards across Adobe Core Search and Sensei."
     impact:
-      - "<strong>30B+ requests a day</strong> served at <strong>99.98%+ availability</strong> for Adobe's flagship products."
-      - "<strong>38% higher cluster utilization</strong>: more ML work from the same hardware through GPU-aware scheduling."
-      - "<strong>65% off cloud storage costs</strong> with no latency penalty, holding sub-5ms P95."
-      - "<strong>90% less cluster sprawl</strong>: 15 multi-tenant clusters became the reference architecture across Adobe engineering."
+      - "<strong>Roughly 30 billion API requests daily</strong> served at <strong>99.98%+ availability</strong> across Adobe's flagship products."
+      - "<strong>38% higher cluster utilization</strong>: extracted significantly more ML throughput from existing GPU hardware via RDMA, MIG, and GPU-aware scheduling."
+      - "<strong>90% less cluster sprawl</strong>: consolidated into 15 multi-tenant Cilium/eBPF clusters adopted more widely across Adobe engineering."
+      - "<strong>65% lower cloud storage costs</strong> through automated tiering and lifecycle policies while holding <strong>sub-5ms P95 latency</strong>."
     lessons:
-      - "GPU-aware scheduling is what separates expensive hardware from efficient hardware."
-      - "Hybrid cloud is harder to run, but it pays back in elasticity and cost control."
+      - "GPU-aware scheduling and partitioning are what separate expensive hardware from efficient hardware."
+      - "Hybrid cloud is harder to operate, but it pays back in elasticity, performance, and cost control."
+      - "Consolidating onto a strong multi-tenant reference architecture removes sprawl faster than governance committees."
     artifacts: []
-    tags: ["AI/ML", "HPC", "Kubernetes"]
+    tags: ["AI/ML", "GPU/HPC", "Kubernetes", "Hybrid Cloud", "Cilium/eBPF"]
 
   - id: adobe-elasticsearch-consolidation
     company: "Adobe"
     title: "Elasticsearch Consolidation at Adobe"
-    outcome: "30% lower licensing cost, worth millions a year"
-    context: "Adobe search ran on 18+ managed Elasticsearch clusters, all on different versions."
-    role: "Architect & Technical Leader"
-    problem: "Vendor lock-in and version sprawl meant multi-million dollar licensing with little control in return."
-    constraints: "10B+ documents, 6,000 writes a second, and no downtime during the move."
+    outcome: "30% lower licensing costs across 18 clusters and 10B+ documents, sub-5ms P95"
+    context: "Adobe Core Search ran on 18 managed AWS Elasticsearch clusters operating on fragmented versions across product teams."
+    role: "Architect / Technical Leader, Adobe"
+    problem: "Vendor lock-in and version sprawl created multi-million dollar licensing costs, inconsistent security posture, and limited architectural control over tuning and upgrades."
+    constraints: "10B+ indexed documents, 6,000 writes per second, sub-5ms P95 query latency, and zero downtime during migration."
     solution:
-      - "<strong>Self-managed and standard.</strong> 18 managed AWS clusters moved to one hybrid, self-managed design."
-      - "<strong>Open source.</strong> The whole stack moved from proprietary managed versions to one open source version."
-      - "<strong>Data that ages well.</strong> Automated lifecycle and tiering for 10B+ documents."
+      - "<strong>Unified self-managed hybrid platform.</strong> Migrated 18 managed AWS Elasticsearch clusters onto one standardized, self-managed hybrid architecture."
+      - "<strong>Open-source standardization.</strong> Consolidated fragmented proprietary managed versions onto a single open-source stack, restoring control over upgrades, tuning, and security."
+      - "<strong>High-ingestion, multi-tenant search design.</strong> Engineered ingestion pipelines and cluster topologies capable of sustaining 6,000 writes per second alongside low-latency queries."
+      - "<strong>Automated data lifecycle and tiering.</strong> Built index lifecycle management and storage tiering policies across 10B+ documents to keep hot-tier spend predictable."
     impact:
-      - "<strong>Millions saved every year</strong>, with licensing costs down 30%."
-      - "<strong>10B+ documents across 18 clusters</strong> moved to one open source stack while ingesting 6,000 writes a second."
-      - "<strong>Sub-5ms P95 latency</strong> held throughout, with full control over performance and security."
+      - "<strong>30% reduction in licensing costs</strong>, saving millions annually while eliminating vendor lock-in."
+      - "<strong>18 clusters and 10B+ documents</strong> migrated onto one standardized open-source search platform with zero downtime."
+      - "<strong>6,000 writes/sec sustained</strong> while holding <strong>P95 latency below 5 ms</strong>."
+      - "<strong>Full architectural control</strong> over performance tuning, security posture, and upgrade cadence."
     lessons:
-      - "Standardize first. Cost savings follow."
-      - "Open source gives you negotiating power and a way out of lock-in."
+      - "Standardize versions and topologies first; operational and licensing savings follow."
+      - "Open-source ownership gives you both technical headroom and real commercial leverage."
+      - "Data lifecycle tiering has to be designed into the search architecture from the start, not bolted on after storage explodes."
     artifacts: []
-    tags: ["Elasticsearch", "Open Source", "Cost Optimization"]
+    tags: ["Elasticsearch", "Search Architecture", "Open Source", "Cost Optimization"]
 
   - id: f5-sre-transformation
     company: "F5"
     featured: true
     title: "Global SRE Operating Model at F5"
-    outcome: "55+ engineers, MTTR down 73%"
-    context: "F5 Distributed Cloud runs global multi-cloud networking and security for enterprises."
-    role: "Sr. Director of Product Engineering & Head of SRE"
-    problem: "Silos, uneven incident response and burnout, on a platform facing explosive traffic growth."
-    constraints: "24/7 global operations, FedRAMP and PCI-DSS, and security-critical workloads."
+    outcome: "55+ engineers across 21+ PoPs, 73% lower MTTR, 30% lower annual TCO"
+    context: "F5 Distributed Cloud runs a security-critical, multi-cloud networking and edge security platform across 21+ global points of presence."
+    role: "Sr. Director, Product Engineering & Head of SRE, F5"
+    problem: "Organizational silos, uneven regional incident response, and on-call burnout were straining reliability just as enterprise adoption and attack traffic surged."
+    constraints: "24/7 global operations across 21+ PoPs, strict enterprise availability targets, regulated workloads (FedRAMP High, PCI DSS, SOC 2), and full budget accountability."
     solution:
-      - "<strong>Follow the sun.</strong> SRE rebuilt across regions with clear ownership and escalation paths."
-      - "<strong>Policy as code.</strong> Zero-trust controls applied the same way across the platform."
-      - "<strong>Better signals.</strong> Unified tracing and ML-based anomaly detection."
+      - "<strong>Global organization &amp; P&amp;L ownership.</strong> Owned operating budget, headcount, and hiring for 55+ engineers across platform engineering and global SRE, leading through three directors and one senior manager."
+      - "<strong>Follow-the-sun on-call model.</strong> Reorganized on-call coverage across global regions with clear service ownership, predictable escalation paths, and blameless postmortems."
+      - "<strong>Unified observability &amp; anomaly detection.</strong> Rebuilt monitoring and tracing on ELK, Jaeger, and ML-based anomaly detection so teams detected cascading issues before customers felt them."
+      - "<strong>Disciplined build-versus-buy governance.</strong> Evaluated platform, edge, and observability investments against total cost of ownership, cutting redundant tooling and focusing engineering on differentiating IP."
+      - "<strong>Policy-as-code reliability guardrails.</strong> Standardized zero-trust and operational controls across all 21+ PoPs so changes shipped consistently across regions."
     impact:
-      - "<strong>73% faster incident recovery</strong> across a 24/7 global platform."
-      - "<strong>99.92%+ availability</strong> while absorbing <strong>400% more attack traffic</strong> and <strong>200%+ customer growth</strong>."
-      - "<strong>30% lower annual TCO</strong> and <strong>40% faster feature delivery</strong> from disciplined build-versus-buy decisions."
-      - "<strong>Attrition down 10%</strong> by replacing hero culture with sustainable on-call."
+      - "<strong>73% lower MTTR</strong> across a 24/7 global multi-cloud platform."
+      - "<strong>99.92%+ availability</strong> sustained while absorbing <strong>400% attack traffic growth</strong> and <strong>200%+ customer growth</strong>."
+      - "<strong>30% lower annual TCO</strong> and <strong>40% faster feature delivery</strong> driven by build-versus-buy discipline."
+      - "<strong>55+ engineer organization</strong> scaled with lower burnout and 10% lower attrition by replacing hero culture with sustainable follow-the-sun operations."
     lessons:
-      - "Fix trust and clarity before buying tools."
-      - "At enterprise speed, compliance only scales as code."
+      - "Fix organizational clarity, ownership, and trust before buying more observability tools."
+      - "Build-versus-buy discipline is both a cost lever and a velocity multiplier."
+      - "At global multi-PoP scale, sustainable on-call is an architecture problem as much as a staffing problem."
     artifacts: []
-    tags: ["SRE", "Transformation", "Compliance"]
+    tags: ["Global SRE", "Engineering Leadership", "Observability", "Build vs Buy"]
 
   - id: f5-security-compliance
     company: "F5"
-    title: "FedRAMP High and Zero Trust at F5"
-    outcome: "FedRAMP High, PCI-DSS and SOC 2 across 21+ global PoPs"
-    context: "Federal and regulated enterprise customers needed the highest security bar from F5 Distributed Cloud."
-    role: "Sr. Director of Product Engineering & Head of SRE"
-    problem: "Reach FedRAMP High and keep it, without slowing feature delivery on a multi-cloud platform."
-    constraints: "21+ global PoPs, multi-tenant networking, and zero-trust requirements."
+    title: "FedRAMP High, PCI DSS, and Zero Trust at F5"
+    outcome: "FedRAMP High, PCI DSS, and SOC 2 across 21+ global PoPs"
+    context: "Federal agencies, global telecoms, and financial services enterprises required the highest security and data residency bar on F5 Distributed Cloud."
+    role: "Sr. Director, Product Engineering & Head of SRE, F5"
+    problem: "Achieving and maintaining FedRAMP High, PCI DSS, and SOC 2 across a rapidly evolving multi-cloud platform without turning security audits into a release bottleneck."
+    constraints: "21+ global PoPs, multi-tenant edge networking, strict regional data residency rules, and continuous zero-trust enforcement."
     solution:
-      - "<strong>Zero trust.</strong> Mutual TLS, identity-based policy and runtime eBPF monitoring."
-      - "<strong>Compliance as code.</strong> Security checks built into every stage of CI/CD."
-      - "<strong>Audit evidence on autopilot.</strong> Worked with the CISO to collect compliance evidence automatically."
+      - "<strong>Zero-trust platform architecture.</strong> Embedded mutual TLS, identity-based access controls, policy-as-code, and runtime eBPF monitoring across every PoP."
+      - "<strong>Security checks in CI/CD pipelines.</strong> Shifted compliance left by embedding automated security validation and policy gates directly into delivery pipelines."
+      - "<strong>Automated audit evidence with the CISO.</strong> Partnered closely with the CISO organization to automate compliance evidence collection for FedRAMP High, PCI DSS, and SOC 2."
+      - "<strong>Multi-tenant &amp; private-island topologies.</strong> Architected isolated multi-tenant and private-island deployments to meet strict data residency requirements for global telecom and financial customers."
     impact:
-      - "<strong>FedRAMP High, PCI-DSS and SOC 2</strong> certified, opening regulated telecom and financial services markets."
-      - "<strong>Data residency solved</strong> with secure multi-tenant and private-island deployments for global telecom and financial services clients."
-      - "<strong>One security posture</strong> across 21+ global PoPs."
+      - "<strong>FedRAMP High, PCI DSS, and SOC 2 achieved</strong>, unlocking regulated federal, telecom, and financial services markets."
+      - "<strong>Automated audit readiness</strong> eliminated manual evidence-gathering fire drills without slowing product delivery."
+      - "<strong>Data residency solved</strong> for global telecom and financial institutions via secure multi-tenant and private-island architectures."
+      - "<strong>Unified zero-trust posture</strong> enforced consistently across all 21+ global PoPs."
     lessons:
-      - "Security is part of the architecture, not a checkbox."
-      - "Automated compliance is the only kind that scales."
+      - "Security and compliance are architectural properties, not pre-release checkboxes."
+      - "Automated evidence collection is the only way FedRAMP High scales alongside frequent releases."
+      - "Strong Engineering–CISO partnership turns regulatory rigor into a market-opening advantage."
     artifacts: []
-    tags: ["Security", "FedRAMP", "Zero-Trust"]
+    tags: ["FedRAMP High", "Zero Trust", "Compliance as Code", "eBPF"]
 
   - id: arkose-finops
     company: "Arkose Labs"
-    title: "Platform Modernization and FinOps at Arkose Labs"
-    outcome: "7x transaction growth on 22% less cloud spend"
-    context: "Arkose Labs stops fraud in real time, under attack traffic nobody can predict."
-    role: "Director of Engineering & SRE"
-    problem: "Cloud spend grew faster than revenue, and technical debt slowed delivery."
-    constraints: "DDoS-scale traffic, strict latency SLAs, and fast enterprise growth."
+    title: "Scaling Fraud Infrastructure, ML Detection, and FinOps at Arkose Labs"
+    outcome: "7x transaction growth in 10 months on 22% less cloud spend, 58% faster P1 resolution"
+    context: "Arkose Labs operates a real-time fraud and bot mitigation SaaS platform defending enterprise customers under unpredictable, DDoS-scale attack traffic."
+    role: "Director of Engineering and SRE, Arkose Labs"
+    problem: "Cloud spend was growing faster than revenue, architectural debt slowed delivery, noisy security alerts hurt P1 response, and false positives threatened enterprise renewals."
+    constraints: "DDoS-scale adversarial traffic, strict real-time latency SLAs, rapid 7x transaction growth, and a small platform team needing to scale quickly."
     solution:
-      - "<strong>Rebuilt on EKS.</strong> Microservices with an eBPF service mesh."
-      - "<strong>Engineers own cost.</strong> FinOps dashboards and cost reviews built into everyday engineering."
-      - "<strong>SLOs gate releases.</strong> Reliability targets decide when a release can ship."
+      - "<strong>Team scaling &amp; hiring ownership.</strong> Grew platform engineering and SRE from 4 to 16 engineers across two teams, managing two engineering managers and owning the hiring plan."
+      - "<strong>Amazon EKS &amp; eBPF rebuild.</strong> Re-architected the fraud detection platform onto Amazon EKS microservices with an eBPF service mesh for low-overhead observability and traffic control."
+      - "<strong>ML-powered fraud detection.</strong> Built TensorFlow detection models for credential stuffing and bot activity to sharpen signal precision without compromising attack mitigation."
+      - "<strong>Observability, SOC signals &amp; incident command.</strong> Fixed observability and security alert quality and led high-severity incident command directly while equipping the on-call team with repeatable tooling and SLO release gates."
+      - "<strong>Cloud FinOps &amp; edge optimization.</strong> Built FinOps cost visibility into engineering workflows and migrated edge delivery from Cloudflare to CloudFront with Lambda@Edge."
     impact:
-      - "<strong>7x transaction growth in 10 months</strong> on <strong>22% less cloud spend</strong>."
-      - "<strong>99.9% SLA</strong> held under constant attack traffic."
-      - "<strong>58% faster P1 resolution</strong> and <strong>35% lower edge latency</strong>."
-      - "<strong>65% fewer false positives</strong> at a 99.8% mitigation rate, which showed up directly in renewals."
+      - "<strong>7x transaction growth in 10 months</strong> supported while cutting <strong>cloud spend 22%</strong> without capping capacity."
+      - "<strong>58% faster P1 incident resolution</strong> and <strong>99.9% SLA</strong> held under continuous attack traffic."
+      - "<strong>65% fewer false positives</strong> with TensorFlow detection models while sustaining a <strong>99.8% mitigation rate</strong>, directly supporting customer renewals."
+      - "<strong>35% lower edge latency</strong> from the CloudFront and Lambda@Edge migration."
+      - "<strong>4x team growth (4 to 16 engineers)</strong> across two structured teams led by two engineering managers."
     lessons:
-      - "FinOps works only when engineering owns the cost model."
-      - "eBPF gives you observability without the sidecar tax."
+      - "FinOps only sticks when engineering teams own unit economics alongside reliability."
+      - "eBPF delivers deep observability and service-mesh control without paying the sidecar latency tax."
+      - "Cutting alert noise and false positives improves both on-call sanity and enterprise renewals."
     artifacts: []
-    tags: ["FinOps", "Modernization", "eBPF"]
+    tags: ["Amazon EKS", "FinOps", "TensorFlow", "eBPF", "SRE"]
 
   - id: macys-platform
     company: "Macys.com"
